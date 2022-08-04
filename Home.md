@@ -106,6 +106,15 @@ v.8-3.1.2 Beta
   </archetypes>
 </archetype-catalog>
 ```
+4. Abrir um command shell e dentro da pasta do seu workspace digitar:
+
+- `mvn archetype:generate -DarchetypeCatalog=local`
+
+![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
+
+- Digite o numero cuja a opção seja `com.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero 2.
+
+
 
 
 
