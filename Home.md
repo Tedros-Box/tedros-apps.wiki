@@ -114,7 +114,11 @@ v.8-3.1.2 Beta
 
 - Digite o numero cuja a opção seja `com.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero 2.
 
+![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc2.png)
 
+- Informe o groupId, artifactId, version e package para o seu projeto.
+
+O projeto de startup devera ser criado na pasta do seu workspace em caso de Build Success. 
 
 
 
