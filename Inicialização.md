@@ -28,6 +28,8 @@ Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de da
 
 ![Resultado](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db2.png)
 
+# Iniciando o banco de dados
+
 * Abra um command shell na pasta `../startup-database/db/h2-199/bin`, no eclipse pode ser feito clicando com o botão direito do mouse sobre a pasta selecione: _Show in Local Terminal > Terminal_
 
 ![TedrosData](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db3.png)
@@ -41,4 +43,6 @@ Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de da
 
 ![Console](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db6.png)
 
+# Encerrando o banco de dados
 
+* No terminal execute as teclas `Ctrl + C` digite `y` e pressione `Enter`.
