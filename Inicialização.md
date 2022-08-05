@@ -16,13 +16,29 @@ Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de da
 
 ![Projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_imp3.png)
 
-* myproject, este é o parent project o agrupador com as propriedades globais.
-* server-application, projeto maven configurado com o plugin [Cargo](https://codehaus-cargo.github.io/cargo/Home.html) para download, deploy, inicialização e parada do servidor de aplicações.
-* startup-database, projeto com o banco de dados [H2 Java Sql Database](https://www.h2database.com/html/main.html) e os artefatos necessarios para configurar a base de dados.
-* startup-tedros-box, projeto com a classe principal de inicializacão do sistema Tedros-Box.
+* **myproject**, este é o parent project o agrupador com as propriedades globais.
+* **server-application**, projeto maven configurado com o plugin [Cargo](https://codehaus-cargo.github.io/cargo/Home.html) para download, deploy, inicialização e parada do servidor de aplicações.
+* **startup-database**, projeto com o banco de dados [H2 Java Sql Database](https://www.h2database.com/html/main.html) e os artefatos necessarios para configurar a base de dados.
+* **startup-tedros-box**, projeto com a classe principal de inicialização do sistema Tedros-Box.
 
 # Configurando o banco de dados
-- Execute a classe `TedrosData.java` responsavel em criar a estrutura de diretorio onde sera gerado os arquivos do banco de dados. Por default o servidor de aplicacões esta configurado para iniciar o banco de dados neste diretorio.
+- No projeto **startup-database** execute a classe `TedrosData.java` responsável em criar a estrutura de diretório onde sera gerado os arquivos do banco de dados. Por default o servidor de aplicações esta configurado para iniciar o banco de dados neste diretório.
 
 ![TedrosData](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db1.png)
+
+![Resultado](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db2.png)
+
+* Abra um command shell na pasta `../startup-database/db/h2-199/bin`, no eclipse pode ser feito clicando com o botão direito do mouse sobre a pasta selecione: _Show in Local Terminal > Terminal_
+
+![TedrosData](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db3.png)
+
+* No terminal ou no command shell execute o arquivo h2.bat
+
+![TedrosData](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db5.png)
+
+* Sera aberto no browser a pagina para autenticação no console do banco de dados.
+**Obs.** Os dados de conexão a base se encontra no arquivo `../server-aplication/files/tomee.xml`
+
+![Console](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db6.png)
+
 
