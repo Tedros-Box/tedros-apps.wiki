@@ -25,6 +25,8 @@ Em nosso exemplo foi criado o projeto myproject e agora vamos iniciar o banco de
 
 # Banco de dados
 
+Por default utilizamos o banco de dados H2 por diversas características porem a principal foi o bom resultado deste database quando usado com o EcipseLink, Fonte: [JPA Performace Benchmark](https://www.jpab.org/H2.html)
+
 ## Configurando o banco de dados
 - No projeto **startup-database** execute a classe `TedrosData.java` responsável em criar a estrutura de diretório onde sera gerado os arquivos do banco de dados. Por default o servidor de aplicações esta configurado para iniciar o banco de dados neste diretório.
 
@@ -53,7 +55,12 @@ Em nosso exemplo foi criado o projeto myproject e agora vamos iniciar o banco de
 
 # Servidor de aplicações
 
+O servidor de aplicações escolhido para o projeto foi o [Apache TomEE](https://tomee.apache.org/tomee-7.1/docs/) versão 7.1.3
+
 ## Configuração
+
+
+
 
 ## Inicializar (Run)
 
