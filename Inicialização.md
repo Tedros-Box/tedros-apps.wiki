@@ -1,6 +1,8 @@
-# Projeto tedros-startup
+# Sobre
 
-Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de dados o servidor de aplicações e o sistema Tedros Box.
+Em [Configuração](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o) foi explicado como configurar o maven, instalar e executar o archetype para criação do projeto de startup (inicialização).
+
+Em nosso exemplo foi criado o projeto myproject e agora vamos iniciar o banco de dados o servidor de aplicações e o sistema Tedros Box.
 
 # Importando o projeto na IDE.
 
@@ -21,14 +23,16 @@ Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de da
 * **startup-database**, projeto com o banco de dados [H2 Java Sql Database](https://www.h2database.com/html/main.html) e os artefatos necessarios para configurar a base de dados.
 * **startup-tedros-box**, projeto com a classe principal de inicialização do sistema Tedros-Box.
 
-# Configurando o banco de dados
+# Banco de dados
+
+## Configurando o banco de dados
 - No projeto **startup-database** execute a classe `TedrosData.java` responsável em criar a estrutura de diretório onde sera gerado os arquivos do banco de dados. Por default o servidor de aplicações esta configurado para iniciar o banco de dados neste diretório.
 
 ![TedrosData](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db1.png)
 
 ![Resultado](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db2.png)
 
-# Iniciando o banco de dados
+## Iniciando o banco de dados
 
 * Abra um command shell na pasta `../startup-database/db/h2-199/bin`, no eclipse pode ser feito clicando com o botão direito do mouse sobre a pasta selecione: _Show in Local Terminal > Terminal_
 
@@ -43,6 +47,14 @@ Apos criado o projeto myproject pelo archetype vamos agora iniciar o banco de da
 
 ![Console](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/startup_db6.png)
 
-# Encerrando o banco de dados
+## Encerrando o banco de dados
 
 * No terminal execute as teclas `Ctrl + C` digite `y` e pressione `Enter`.
+
+# Servidor de aplicações
+
+## Configuração
+
+## Inicializar (Run)
+
+
