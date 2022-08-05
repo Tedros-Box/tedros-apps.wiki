@@ -59,9 +59,50 @@ O servidor de aplicações escolhido para o projeto foi o [Apache TomEE](https:/
 
 ## Configuração
 
+No projeto **server-application** encontra-se a pasta `../server-application/files` com os principais  arquivos de configuração. 
 
+**Obs.** _**Para este exemplo não sera preciso altera-los mas há nível de informação:**_
 
+* **Data Source**, arquivo `../server-application/files/tomee.xml`:
+```xml
+ <Resource id="tedrosDataSource" type="DataSource">
+  JdbcDriver org.h2.Driver
+  JdbcUrl jdbc:h2:tcp://localhost/~/.tedrosData/h2/db;INIT=runscript from '~/.tedrosData/init.sql';
+  UserName tdrs
+  Password xpto
+  JtaManaged true
+  PoolPreparedStatements true
+  DefaultAutoCommit true
+</Resource>
+```
+* **Deploy** a configuração dos artefatos EAR a serem executados encontra-se no arquivo `../server-application/pom.xml`, segue abaixo exemplo: 
+1. Adicione a dependencia do artefato ear do seu projeto:
+```xml
+...
+<dependencies>
+    ...
+    <dependency>
+      <groupId>com.myapp</groupId>
+      <artifactId>app-myapp-ejb-ear</artifactId>
+      <type>ear</type>
+      <version>8-1.0.0</version>
+    </dependency> 
+</dependencies>
+```
+2. No plugin `cargo-maven-plugin` adicione a dependência acima para deploy:
+```xml
+<deployables>
+    ...
+    <deployable>
+      <groupId>com.myapp</groupId>
+      <artifactId>app-myapp-ejb-ear</artifactId>
+      <type>ear</type>
+    </deployable>
+</deployables>
+		     
+```
 
 ## Inicializar (Run)
+
 
 
