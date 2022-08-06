@@ -23,8 +23,11 @@ B --> C[Stateless EJB Bean]
 
 ## Back-end
 
-### Modelos e Entidades
-* Contratos (Interface)
+### Modelos e Entidades Base
+
+Todas as entidades de persistencia (jpa entity) e modelos (model POJO) herdam de `ITModel`.
+
+* Contratos (Interfaces)
 ```mermaid
 classDiagram
 direction LR
@@ -134,7 +137,11 @@ ITByteModel --|> ITByteBaseModel
 ITFileModel --|> ITModel
 ITFileModel --|> ITFileBaseModel
 ```
-* Entidades
+* Implementação 
+
+Toda entidade de persistência devera estender de `TEntity`.
+
+**Obs.** A chave primaria (primary key) é de responsabilidade da super classe `TEntity` e pode ser acessado pelos métodos `get` e `set` do atributo `id`. Desta forma, se for preciso, ao invés de chaves compostas utilize chaves únicas (unique keys).
 
 ```mermaid
 classDiagram
