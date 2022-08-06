@@ -137,8 +137,8 @@ E no console do servidor:
 
 No projeto **startup-tedros-box** execute a classe Main.java
 
-![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedrosbox_main.png)
+![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedros_box_main.png)
 
 O sistema Tedros-Box sera aberto com um formulário para cadastro do usuário Master, o sistema solicita a criação deste quando não existem usuários cadastrados.
 
-![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedrosbox_first_access.png)
+![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedros_box_first_access.png)
