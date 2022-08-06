@@ -206,7 +206,7 @@ ITByteModel --|> ITByteBaseModel
 ITFileModel --|> ITModel
 ITFileModel --|> ITFileBaseModel
 ```
-# Camada de persistência
+### Camada de persistência
 A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
 
 ```mermaid
@@ -247,4 +247,33 @@ class TGenericEAO~E extends ITEntity~{
 
 TGenericEAO ..|> ITGenericEAO
 ```
+### Camada de negocio
+A camada de negocio ou business layer é responsável pelo tratamento da informação, se necessário, antes de ser enviada a camada de persistência. 
+Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo `persist` do `eao` senão envia para o `merge`.
+```mermaid
+classDiagram
+
+class ITGenericBO~E extends ITEntity~ {
+<<interface>>
++getEao() ITGenericEAO~E~
++findById(E) E
++find(E) E
++findAll(E) List~E~
++save(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
+
+class TGenericBO~E extends ITEntity~{
+<<abstract>>
+}
+
+TGenericBO ..|> ITGenericBO
+```
+
+
 
