@@ -131,16 +131,14 @@ E no console do servidor:
 
 **Obs.** Clique no botão `Terminate` (Em vermelho) para liberar o console e memoria.
 
+# Sistema Tedros-Box
 
+## Iniciar
 
+No projeto **startup-tedros-box** execute a classe Main.java
 
+![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedrosbox_main.png)
 
+O sistema Tedros-Box sera aberto com um formulário para cadastro do usuário Master, o sistema solicita a criação deste quando não existem usuários cadastrados.
 
-
-
-
-
-
-
-
-
+![Classe Main](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/tedrosbox_first_access.png)
