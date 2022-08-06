@@ -104,5 +104,43 @@ No projeto **server-application** encontra-se a pasta `../server-application/fil
 
 ## Inicializar (Run)
 
+Clique com o botão direito sobre o projeto **server-application** e selecione _Run as > Maven build_, no campo _Goals_ digite **cargo:run**.
+
+![cargo:run](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/server_run.png)
+
+O plugin cargo ira fazer o download do apache-tomee-7.1.3-webprofile.zip para depois montar e rodar o mesmo na pasta target do projeto. 
+No console devera aparecer o seguinte resultado:
+
+![Server started](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/server_run_console.png)
+
+## Parar (Stop)
+
+A forma recomendada de parar o servidor é através do plugin ao invés do `Ctrl + C`
+Clique com o botão direito sobre o projeto **server-application** e selecione _Run as > Maven build_, no campo _Goals_ digite **cargo:stop**.
+
+![cargo:run](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/server_stop.png)
+
+O plugin irá enviar um comando ao servidor mesmo que este não esteja mais visível no console.
+No console devera aparecer o seguinte resultado:
+
+![stop](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/server_stop_console.png)
+
+E no console do servidor: 
+
+![stop](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/server_stop_console2.png)
+
+**Obs.** Clique no botão `Terminate` (Em vermelho) para liberar o console e memoria.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
