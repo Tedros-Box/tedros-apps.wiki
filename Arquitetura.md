@@ -209,7 +209,6 @@ ITFileModel --|> ITFileBaseModel
 # Camada de persistência
 A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
 
-* Contratos (Interfaces)
 ```mermaid
 classDiagram
 
@@ -229,5 +228,23 @@ class ITGenericEAO~E extends ITEntity~ {
 +countAll(Class~ extends ITEntity~) Long
 }
 
+class TGenericEAO~E extends ITEntity~{
++beforePersist(E)
++afterPersist(E)
++beforeRemove(E)
++afterRemove(E)
++beforeMerge(E)
++afterMerge(E)
++afterFind(E)
++afterListAll(List~E~)
++afterFindAll(List~E~)
++afterPageAll(List~E~)
+#executeAndGetList(ReadAllQuery) List~E~
+#executeAndGetList(CriteriaQuery) List~E~
+#executeAndGet(ReadAllQuery) T
+#executeAndGet(CriteriaQuery~T~) T
+}
+
+TGenericEAO ..|> ITGenericEAO
 ```
 
