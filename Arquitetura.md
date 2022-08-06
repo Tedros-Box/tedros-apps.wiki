@@ -255,7 +255,7 @@ classDiagram
 
 class ITGenericBO~E extends ITEntity~ {
 <<interface>>
-+getEao() ITGenericEAO~E~
++getEao()* ITGenericEAO~E~
 +findById(E) E
 +find(E) E
 +findAll(E) List~E~
@@ -274,6 +274,49 @@ class TGenericBO~E extends ITEntity~{
 
 TGenericBO ..|> ITGenericBO
 ```
+* Business Object responsável por ler um arquivo xls, xlsx ou csv para importação.
+```mermaid
+classDiagram
+class TImportFileEntityBO~E extends ITEntity~  {
+<<abstract>>
+#getEntityClass()* Class~E~
+#getBusinessObject()* ITGenericBO~E~
++getImportModelClass()* Class~extends ITImportModel~
++getImportRules() ITImportModel 
++importFile(ITFileEntity) List~E~
+#processCsvRow(String[]) E
+#prepareNumberValue(Class~extends Number~, String) String
+#processXlsRow(Row) E
+#isTypeOf(Class, Class)$ boolean
+}
+		
+```
 
+### Camada de serviços
+A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
+```mermaid
+classDiagram
+
+class ITEjbService~E extends ITEntity~ {
+<<interface>>
++findById(E) E
++find(E) E
++findAll(E) List~E~
++save(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
+
+class TEjbService~E extends ITEntity~{
+<<abstract>>
++getBussinesObject()* ITGenericBO~E~
+}
+
+TEjbService ..|> ITEjbService
+```
 
 
