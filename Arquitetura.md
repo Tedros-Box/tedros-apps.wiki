@@ -37,91 +37,91 @@ class ITModel {
 
 class ITEntity{
 <<interface>>
-+ isNew() boolean
-+ getId() Long
-+ setId(Long)
-+ getVersionNum() Integer
-+ setVersionNum(Integer)
-+ getLastUpdate() Date
-+ setLastUpdate(Date)
-+ getInsertDate() Date
-+ setInsertDate(Date)
-+ getOrderBy() List~String~
-+ addOrderBy(String)
-+ setOrderBy(List~String~)
++isNew() boolean
++getId() Long
++setId(Long)
++getVersionNum() Integer
++setVersionNum(Integer)
++getLastUpdate() Date
++setLastUpdate(Date)
++getInsertDate() Date
++setInsertDate(Date)
++getOrderBy() List~String~
++addOrderBy(String)
++setOrderBy(List~String~)
 }
 class ITByteBaseModel {
 <<interface>>
-+ getBytes()[] byte
-+ setBytes([]byte)
++getBytes()[] byte
++setBytes([]byte)
 }
 class ITFileBaseModel {
 <<interface>>
-+ getFileName() String
-+ setFileName(String)
-+ getFileExtension() String
-+ setFileExtension(String)
-+ getFileSize() Long
-+ setFileSize(Long)
-+ getByte() ITByteBaseModel 
-+ setByte(ITByteBaseModel)
++getFileName() String
++setFileName(String)
++getFileExtension() String
++setFileExtension(String)
++getFileSize() Long
++setFileSize(Long)
++getByte() ITByteBaseModel 
++setByte(ITByteBaseModel)
 }
 class ITByteModel{
 <<interface>>
 }
 class ITFileModel{
 <<interface>>
-+ getFile() File
-+ setFile(File)
-+ getByteModel() ITByteModel
-+ setByteModel(ITByteModel)
-+ getFilePath() String
-+ setFilePath(String)
++getFile() File
++setFile(File)
++getByteModel() ITByteModel
++setByteModel(ITByteModel)
++getFilePath() String
++setFilePath(String)
 }
 class ITImportModel {
 <<interface>>
-+ getRules() String
-+ setRules(String)
-+ getFile() ITFileEntity 
-+ setFile(ITFileEntity)
++getRules() String
++setRules(String)
++getFile() ITFileEntity 
++setFile(ITFileEntity)
 }
 class ITReportItemModel~M extends ITModel~{
 <<interface>>
-+ getModel() M
++getModel() M
 }
 class ITReportModel~M extends ITReportItemModel~ {
 <<interface>>
-+ getOrderBy() String
-+ getOrderType() String
-+ getResult() List~M~
++getOrderBy() String
++getOrderType() String
++getResult() List~M~
 }
 class ITFileEntity {
 <<interface>>
-+ getByteEntity() ITByteEntity 
-+ setByteEntity(ITByteEntity)
-+ getDescription() String
-+ setDescription(String)
-+ getOwner() String
-+ setOwner(String)
++getByteEntity() ITByteEntity 
++setByteEntity(ITByteEntity)
++getDescription() String
++setDescription(String)
++getOwner() String
++setOwner(String)
 }
 class ITByteEntity
 <<interface>> ITByteEntity
 class  ITIntegrable {
 <<interface>>
-+ setIntegratedEntityId(Long)
-+ setIntegratedEntity(String)
-+ setIntegratedModelView(String)
-+ setIntegratedModulePath(String)
-+ setIntegratedDate(Date)
-+ setIntegratedAppUUID(String)
-+ getIntegratedEntityId() Long
-+ getIntegratedEntity() String
-+ getIntegratedModelView() String
-+ getIntegratedModulePath() String
-+ getIntegratedDate() Date
-+ getIntegratedAppUUID() String
-+ getIntegratedViewName() String
-+ setIntegratedViewName(String)
++setIntegratedEntityId(Long)
++setIntegratedEntity(String)
++setIntegratedModelView(String)
++setIntegratedModulePath(String)
++setIntegratedDate(Date)
++setIntegratedAppUUID(String)
++getIntegratedEntityId() Long
++getIntegratedEntity() String
++getIntegratedModelView() String
++getIntegratedModulePath() String
++getIntegratedDate() Date
++getIntegratedAppUUID() String
++getIntegratedViewName() String
++setIntegratedViewName(String)
 }
 
 ITReportModel --|> ITModel
@@ -205,6 +205,29 @@ ITByteModel --|> ITModel
 ITByteModel --|> ITByteBaseModel
 ITFileModel --|> ITModel
 ITFileModel --|> ITFileBaseModel
+```
+# Camada de persistência
+A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
 
+* Contratos (Interfaces)
+```mermaid
+classDiagram
+
+class ITGenericEAO~E extends ITEntity~ {
+<<interface>>
++getEntityManager() EntityManager
++findById(E) E
++find(E) E
++findAll(E) List~E~
++persist(E)
++merge(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
 
 ```
+
