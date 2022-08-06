@@ -103,6 +103,23 @@ class ITFileEntity {
 }
 class ITByteEntity
 <<interface>> ITByteEntity
+class  ITIntegrable {
+<<interface>>
++ setIntegratedEntityId(Long)
++ setIntegratedEntity(String)
++ setIntegratedModelView(String)
++ setIntegratedModulePath(String)
++ setIntegratedDate(Date)
++ setIntegratedAppUUID(String)
++ getIntegratedEntityId() Long
++ getIntegratedEntity() String
++ getIntegratedModelView() String
++ getIntegratedModulePath() String
++ getIntegratedDate() Date
++ getIntegratedAppUUID() String
++ getIntegratedViewName() String
++ setIntegratedViewName(String)
+}
 
 ITReportModel --|> ITModel
 ITReportItemModel --|> ITModel
@@ -122,38 +139,65 @@ ITFileModel --|> ITFileBaseModel
 ```mermaid
 classDiagram
 direction LR
-class ITModel {
-<<interface>>
-} 
+class ITModel 
+<<interface>> ITModel
+class ITEntity 
+<<interface>> ITEntity 
+class ITByteBaseModel 
+<<interface>> ITByteBaseModel 
+class ITFileBaseModel 
+<<interface>> ITFileBaseModel 
+class ITByteModel
+<<interface>> ITByteModel
+class ITFileModel
+<<interface>> ITFileModel
+class ITImportModel 
+<<interface>> ITFileModel
+class ITReportItemModel~M extends ITModel~
+<<interface>> ITReportItemModel~M extends ITModel~
+class ITReportModel~M extends ITReportItemModel~ 
+<<interface>> ITReportModel~M extends ITReportItemModel~ 
+class ITFileEntity 
+<<interface>> ITFileEntity 
+class ITByteEntity
+<<interface>> ITByteEntity
+class  ITIntegrable
+<<interface>> ITIntegrable
 
-class ITEntity{
-<<interface>>
-}
-class ITByteBaseModel {
-<<interface>>
-}
-class ITFileBaseModel {
-<<interface>>
-}
-class ITByteModel{
-<<interface>>
-}
-class ITFileModel{
-<<interface>>
-}
-class ITImportModel {
-<<interface>>
-}
-class ITReportItemModel~M extends ITModel~{
-<<interface>>
-}
-class ITReportModel~M extends ITReportItemModel~ {
-<<interface>>
-}
+class TEntity 
+class TByteEntity
+class TFileEntity
+class TReceptiveEntity
+class TFileModel
+class TByteModel
+class TReportModel~M extends ITReportItemModel~ 
+<<abstract>> TReportModel~M extends ITReportItemModel~
 
+TReportModel ..|> ITReportModel
+
+TFileModel ..|> ITFileModel
 TByteModel ..|> ITByteModel
 
+TFileEntity --|> TEntity
+TFileEntity ..|> ITFileEntity
+TEntity ..|> ITEntity
+TByteEntity --|> TEntity
+TByteEntity ..|> ITByteEntity
+TReceptiveEntity --|> TEntity
+TReceptiveEntity ..|> ITIntegrable
 
+ITReportModel --|> ITModel
+ITReportItemModel --|> ITModel
+ITImportModel --|> ITModel 
+ITFileEntity --|> ITEntity 
+ITFileEntity --|> ITFileBaseModel
+ITEntity --|> ITModel 
+ITByteEntity --|> ITEntity 
+ITByteEntity --|> ITByteBaseModel
+ITByteModel --|> ITModel
+ITByteModel --|> ITByteBaseModel
+ITFileModel --|> ITModel
+ITFileModel --|> ITFileBaseModel
 
 
 ```
