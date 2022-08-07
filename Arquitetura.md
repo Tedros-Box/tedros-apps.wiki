@@ -254,7 +254,7 @@ TGenericEAO ..|> ITGenericEAO
 A camada de negocio ou business layer é responsável pelo tratamento da informação, se necessário, antes de ser enviada a camada de persistência. 
 Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo `persist` do `eao` senão envia para o `merge`.
 
-* Características técnicas
+**Características técnicas:**
 - CDI Bean
 
 ```mermaid
@@ -302,7 +302,7 @@ class TImportFileEntityBO~E extends ITEntity~  {
 ### Camada de serviços
 A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
 
-* Características técnicas
+**Características técnicas:**
 - Local Stateless Bean
 - Somente os métodos `save` e `remove` requer transação
 
@@ -334,13 +334,93 @@ TEjbService ..|> ITEjbService
 A camada de controle é responsável por disponibilizar os serviços externamente, isto é, o ponto de entrada e saída do backend.
 Esta camada é dividida em duas partes, dois pacotes (jar) distintos, um com as interfaces a serem disponibilizadas aos aplicativos (clientes) e outro pacote (jar) com a implementação destas interfaces. 
 
-* Características técnicas
+**Características técnicas:**
 - Remote Stateless Ejb Bean
 - Não aceita transações
 
 ```mermaid
 classDiagram
+direction LR
+class ITBaseController 
+<<interface>> ITBaseController 
 
+class ITSecurity {
+<<interface>>
+getSecurityController() ITSecurityController 
+}
+class ITSecurityController{
+<<interface>>
++isAccessGranted(TAccessToken) boolean
++isPolicieAllowed(TAccessToken, String, String...) boolean
+}
+
+%% Disponibiliza beans não seguros
+class ITEjbController~E extends ITEntity~ {
+<<interface>>
++findById(E) TResult
++find(E) TResult
++findAll(E) TResult~List~
++save(E) TResult
++remove(E) TResult
++listAll(Class~extends ITEntity~) TResult
++pageAll(E, int, int, boolean) TResult
++findAll(E, int, int, boolean, boolean) TResult
+}
+
+%% Disponibiliza beans seguros
+class ITSecureEjbController~E extends ITEntity~ {
+<<interface>>
++findById(TAccessToken, E) TResult
++find(TAccessToken, E) TResult
++findAll(TAccessToken, E) TResult~List~
++save(TAccessToken, E) TResult
++remove(TAccessToken, E) TResult
++listAll(Class~extends ITEntity~) TResult
++pageAll(TAccessToken, E, int, int, boolean) TResult
++findAll(TAccessToken, E, int, int, boolean, boolean) TResult
+}
+
+class ITEjbImportController~E extends ITEntity~ {
+<<interface>>
++getImportRules(TAccessToken) TResult
++importFile(TAccessToken, ITFileEntity) TResult
+}
+
+class ITEjbReportController~M extends ITModel~ {
+<<interface>>
++process(TAccessToken, M) TResult~M~
+}
+
+class TEjbController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbService~E~
+#processException(E, Exception) T
+}
+
+class TSecureEjbController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbService~E~
+#processException(TAccessToken, E, Exception) T
+#isTheCause(Throwable, Class~? extends Throwable~) boolean
+}
+
+class TEjbImportController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbImportService~E~
+}
+
+class TSecurityController{
+-TSecurityService serv
+}
+
+ITEjbController --|> ITBaseController
+ITSecureEjbController --|> ITBaseController
+
+TEjbController ..|> ITEjbController
+TSecureEjbController ..|> ITSecureEjbController
+TSecurityController ..|> ITSecurityController
+TEjbImportController ..|> ITEjbImportController
+TEjbImportController ..|> ITSecurity
 
 
 
