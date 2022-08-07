@@ -1,4 +1,12 @@
-# Topologia 
+# Sobre
+
+As tecnologias e padrões de arquitetura utilizadas neste projeto procura seguir as melhores praticas no desenvolvimento de softwares corporativos.
+
+O desenvolvimento é feito em duas camadas, cliente (Front-end) e servidor (Back-end).
+
+## Modelo
+
+**Cliente x Servidor**, onde no cliente temos o sistema `Tedros Box` e no servidor um conjunto de `APIs` preparados para atender diversos cenários e necessidades corporativas.
 
 ```mermaid
 graph LR
@@ -8,8 +16,25 @@ C[Client 2] -- Request --> B
 B -- Result --> C
 
 ```
+### Cliente
+**Características técnicas**
+* Java 8
+* JavaFX 8
+* Jasper Reports 5.6.0
 
-# Service Locator
+### Servidor
+**Características técnicas**
+* Java 8
+* EJB 3.0 (OpenEJB)
+* JPA 2.0
+* Apache TomEE 7.1.3 Webprofile
+* H2 Java Database
+* EclipseLink
+
+### Integração
+
+A comunicação entre estas duas camadas é realizado via JNDI através do `ServiceLocator`.
+
 ```mermaid
 graph TD
 A(App) --> B[/ServiceLocator/]
@@ -18,7 +43,18 @@ B --> C[Stateless EJB Bean]
   C
   end
 ```
-
+```mermaid
+classDiagram
+class ServiceLocator {
+-InitialContext ctx
+-ServiceLocator locator$
+-String URL$ 
+-String IP$
++getInstance()$ ServiceLocator 
++lookup(String) ~E~ E
++close()
+}
+```
 # Diagramas
 
 ## Back-end
@@ -422,11 +458,11 @@ TEjbImportController ..|> ITEjbImportController
 TEjbImportController ..|> ITSecurity
 
 ```
-* Segurança
+* **Segurança**
 
 A segurança nesta camada é definida por dois níveis:
-1. Autenticação, quando um usuário realiza login é retornado um `TAccessToken` que é solicitado nos métodos dos beans do tipo ITSecureEjbController.
-2. Permissão, os beans seguros nesta camada podem validar as permissões a nível de acesso a formulários, views, modulo e ações (salvar, remover, etc). 
+1. _**Autenticação**_, quando um usuário realiza login é retornado um `TAccessToken` que é solicitado nos métodos dos beans do tipo ITSecureEjbController.
+2. _**Permissão**_, os beans seguros nesta camada podem validar as permissões a nível de acesso a formulários, views, modulo e ações (salvar, remover, etc). 
 
 ```mermaid
 classDiagram
@@ -437,9 +473,9 @@ class TAccessToken {
 }
 ```
 
-* Retorno 
-Todos os metodos nesta camada retornam uma instancia de TResult com o resultado da operacão.
+* **Retorno**
 
+Todos os métodos nesta camada retornam uma instancia de `TResult` com o resultado da operação.
 
 ```mermaid
 classDiagram
