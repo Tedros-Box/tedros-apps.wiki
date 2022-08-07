@@ -209,7 +209,7 @@ ITFileModel --|> ITFileBaseModel
 ### Camada de persistência
 A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
 
-* Características técnicas
+**Características técnicas:**
 - CDI Bean
 
 ```mermaid
@@ -298,7 +298,6 @@ class TImportFileEntityBO~E extends ITEntity~  {
 }
 		
 ```
-
 ### Camada de serviços
 A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
 
