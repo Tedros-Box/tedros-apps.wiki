@@ -209,6 +209,9 @@ ITFileModel --|> ITFileBaseModel
 ### Camada de persistência
 A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
 
+* Características técnicas
+- CDI Bean
+
 ```mermaid
 classDiagram
 
@@ -250,6 +253,10 @@ TGenericEAO ..|> ITGenericEAO
 ### Camada de negocio
 A camada de negocio ou business layer é responsável pelo tratamento da informação, se necessário, antes de ser enviada a camada de persistência. 
 Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo `persist` do `eao` senão envia para o `merge`.
+
+* Características técnicas
+- CDI Bean
+
 ```mermaid
 classDiagram
 
@@ -294,6 +301,11 @@ class TImportFileEntityBO~E extends ITEntity~  {
 
 ### Camada de serviços
 A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
+
+* Características técnicas
+- Local Stateless Bean
+- Somente os métodos `save` e `remove` requer transação
+
 ```mermaid
 classDiagram
 
@@ -318,5 +330,19 @@ class TEjbService~E extends ITEntity~{
 
 TEjbService ..|> ITEjbService
 ```
+### Camada de controle
+A camada de controle é responsável por disponibilizar os serviços externamente, isto é, o ponto de entrada e saída do backend.
+Esta camada é dividida em duas partes, dois pacotes (jar) distintos, um com as interfaces a serem disponibilizadas aos aplicativos (clientes) e outro pacote (jar) com a implementação destas interfaces. 
 
+* Características técnicas
+- Remote Stateless Ejb Bean
+- Não aceita transações
+
+```mermaid
+classDiagram
+
+
+
+
+```
 
