@@ -2,7 +2,22 @@
 
 As tecnologias e padrões de arquitetura utilizadas neste projeto procura seguir as melhores praticas no desenvolvimento de softwares corporativos.
 
-O desenvolvimento é feito em duas camadas, cliente (Front-end) e servidor (Back-end).
+A solução esta dividida em duas camadas, cliente (Front-end) e servidor (Back-end).
+
+O desenvolvimento em ambos segue uma estrutura logica e bem definida de projetos, pacotes e classes. Estes podem ser gerados através de archetypes maven que agilizam a construção de novos projetos, veja em [Configuração](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o) como configurar estes archetypes.
+
+* Exemplo de estrutura de projeto gerado atraves do archetype:
+
+![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project2.png)
+
+* Projetos da camada servidor (Back-end):
+
+![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_back.png)
+
+* Projetos da camada cliente (Front-end):
+
+![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front.png)
+
 
 ## Modelo
 
