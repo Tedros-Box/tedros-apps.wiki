@@ -421,7 +421,60 @@ TSecurityController ..|> ITSecurityController
 TEjbImportController ..|> ITEjbImportController
 TEjbImportController ..|> ITSecurity
 
-
-
 ```
+* Segurança
+
+A segurança nesta camada é definida por dois níveis:
+1. Autenticação, quando um usuário realiza login é retornado um `TAccessToken` que é solicitado nos métodos dos beans do tipo ITSecureEjbController.
+2. Permissão, os beans seguros nesta camada podem validar as permissões a nível de acesso a formulários, views, modulo e ações (salvar, remover, etc). 
+
+```mermaid
+classDiagram
+
+class TAccessToken {
+- String token
++getToken() String
+}
+```
+
+* Retorno 
+Todos os metodos nesta camada retornam uma instancia de TResult com o resultado da operacão.
+
+
+```mermaid
+classDiagram
+
+class TResult~E~{
+-boolean priorityMessage
+-TState state
+-String message
+-E value
+
++getState() TState
++setState(TState)
++getMessage() String
++setMessage(String)
++getValue() E
++setValue(E)
++isPriorityMessage() boolean
++setPriorityMessage(boolean)
+}
+
+class TState {
+<<enumeration>>
+SUCCESS
+ERROR
+OUTDATED
+WARNING
+}
+
+TResult --> TState
+```
+
+
+
+
+
+
+
 
