@@ -796,6 +796,30 @@ class ITDecorator~P extends ITPresenter~ {
 +showScreenSaver()
 +getApplicationUUID() String
 }
+class ITBehavior~M extends TModelView, P extends ITPresenter~ {
+<<interface>>
++getPresenter() P
++setPresenter(P)
++getView() ITView
++setModelView(ITModelView)
++removeAllListenerFromModelView()
++removeAllListenerFromModelViewList()
++removeListenerFromModelView(String) T
++getModelView() T
++getListenerRepository() TObjectRepository 
++loadModelView(ITModelView)
++setViewMode(TViewMode)
++getViewMode() TViewMode 
++setModelViewList(ObservableList~M~)
++getModels() ObservableList~M~
++load()
++getFormName() String
++setForm(ITModelForm)
++getForm() ITModelForm~M~
++getApplicationUUID() String
++invalidate() boolean
++canInvalidate() String
+}
 
 
 ```
