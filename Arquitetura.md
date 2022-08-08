@@ -694,7 +694,7 @@ class ITGroupView~P extends ITGroupPresenter~{
 +settGroupToolbar(ToolBar)
 }
 
-class interface ITGroupViewItem {
+class ITGroupViewItem {
 <<interface>>
 +getViewClass() Class~? extends ITView~
 +setViewClass(Class~? extends ITView~)
@@ -847,37 +847,20 @@ class TGroupPresenter {
 }
 
 ITDynaView --|> ITView
-ITGroupView --|> ITView
+ITGroupView --|> ITView 
+TView ..|> ITView
 ITGroupPresenter --|> ITPresenter
+TPresenter ..|> ITPresenter 
+TPresenter <--> TView
 TDynaGroupView --|> TDynaView
 TDynaView --|> TView
 TDynaView ..|> ITDynaView
 TGroupView --|> TView
 TGroupView ..|> ITGroupView
-TView ..|> ITView
-TGroupPresenter ..|> ITGroupPresenter
+TGroupPresenter ..|> ITGroupPresenter 
+TGroupPresenter ..* "1..*" ITGroupViewItem
 TDynaPresenter --|> TPresenter
 TDynaPresenter ..|> ITDynaPresenter
 TDynaPresenter --> "1" ITDecorator 
-TDynaPresenter --> "1" ITBehaviour
+TDynaPresenter --> "1" ITBehavior
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
