@@ -784,8 +784,17 @@ class ITGroupPresenter~V extends ITView~ {
 +getGroupViewItemList() ObservableList~ITGroupViewItem~
 +setGroupViewItemList(ObservableList~ITGroupViewItem~)
 +viewTitleProperty() ReadOnlyStringProperty 
-	
-	
+}
+
+class ITDecorator~P extends ITPresenter~ {
+<<interface>>
++getPresenter() P
++setPresenter(P)
++getView() ITView
++decorate()
++getScreenSaverPane() StackPane 
++showScreenSaver()
++getApplicationUUID() String
 }
 
 
