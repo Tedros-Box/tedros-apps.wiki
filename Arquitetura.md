@@ -576,6 +576,234 @@ TModelView ..|> ITModelView
 TEntityModelView --|> TModelView
 ```
 
+## Front-end
+
+### Model View
+
+```mermaid
+classDiagram
+
+class ITModelView~M extends ITModel~ {
+<<interface>>
++getDisplayProperty() SimpleStringProperty 
++removeAllListener()
++removeListener(String) T
++getListenerKeys() Map~String, Set~
++getListenerRepository() TObjectRepository 
++addListener(String, InvalidationListener)
++addListener(String, ChangeListener)
++addListener(String, MapChangeListener)
++addListener(String, SetChangeListener)
++addListener(String, ListChangeListener)
++getProperty(String) Observable 
+}
+
+class TModelView~M extends ITModel~{
+<<abstract>>
++getModelViewId() String
++setModelViewId(String)
++setId(SimpleLongProperty)*
++getId()* SimpleLongProperty 
++getDisplayProperty()* SimpleStringProperty 
+#formatFieldsToDisplay(String, ObservableValue...)
++getModel() M
++reload(M)
++reflectionHashCode(String...) int
++getLastHashCode() int
++isChanged() boolean
++lastHashCodeProperty() SimpleIntegerProperty
++loadedProperty() SimpleLongProperty 
+#registerProperty(String, Observable)
+#isClassAModel(Class) boolean 
+#isClassAnEntity(Class) boolean 
+#isClassAFileBaseModel(Class) boolean
+#isClassAFileModel(Class) boolean 
+#isClassAFileEntity(Class) boolean 
+#buildLastHashCode()
+#setLastHashCode(int)
+#setLastHashCodeProperty(SimpleIntegerProperty)
+}
+class TEntityModelView~E extends ITEntity~{
+<<abstract>>	
++getEntity() E
+}
+TModelView ..|> ITModelView
+TEntityModelView --|> TModelView
+```
+
+### View
+
+```mermaid
+classDiagram
+class ITView~P extends ITPresenter~{
+<<interface>>
++tInitializePresenter()
++gettPresenter() P
++tShowModal(Node, boolean)
++tHideModal()
++tModalVisibleProperty() ReadOnlyBooleanProperty 
++gettProgressIndicator() TProgressIndicator 
++gettViewId() String
++settViewId(String)
++gettFormSpace() StackPane 
++gettFxmlURL() URL
++settFxmlURL(URL)
++tLoad()
++settState(TViewState)
++gettState() TViewState 
++tStateProperty() ReadOnlyObjectProperty~TViewState~	
+}
+class ITDynaView~M extends TModelView~{
+<<interface>>
++gettLayout() VBox
++settLayout(VBox)
++gettHeaderContent() StackPane 
++settHeaderContent(StackPane)
++gettHeaderVerticalLayout() VBox 
++settHeaderVerticalLayout(VBox)
++gettHeaderHorizontalLayout() HBox 
++settHeaderHorizontalLayout(HBox)
++gettViewTitleLayout() HBox 
++settViewTitleLayout(HBox)
++gettViewTitle() Label 
++settViewTitle(Label)
++gettHeaderToolBar() ToolBar 
++settHeaderToolBar(ToolBar)
++gettContent() StackPane 
++settContent(StackPane)
++gettContentLayout() BorderPane 
++settContentLayout(BorderPane)
++gettTopContent() StackPane 
++settTopContent(StackPane)
++gettCenterContent() StackPane 
++settCenterContent(StackPane)
++gettRightContent() StackPane 
++settRightContent(StackPane)
++gettBottomContent() StackPane 
++settBottomContent(StackPane)
++gettLeftContent() StackPane 
++settLeftContent(StackPane)
++gettFormSpace() StackPane 
+}
+class ITGroupView~P extends ITGroupPresenter~{
+<<interface>>
++gettGroupTitle() Label 
++settGroupTitle(Label)
++gettGroupToolbar() ToolBar 
++settGroupToolbar(ToolBar)
+}
+
+class interface ITGroupViewItem {
+<<interface>>
++getViewClass() Class~? extends ITView~
++setViewClass(Class~? extends ITView~)
++getModelViewClass() Class~? extends ITModelView>~
++setModelViewClass(Class~? extends ITModelView~)
++getButtonTitle() String
++setButtonTitle(String)
++setJoinHeader(boolean)
++isJoinHeader() boolean 
++getId() String 
++setId(String)
++getViewInstance(ITModule) ITView
++isViewInitialized() boolean 
++viewInitializedProperty() ReadOnlyBooleanProperty 
++getPresenterClass() Class~? extends ITPresenter~
++setPresenterClass(Class~? extends ITPresenter~)
++gettGroupView() ITGroupView 
++settGroupView(ITGroupView)
++setModule(ITModule)
++getModule() ITModule 
+}
+class TView~P extends ITPresenter~ {
+<<abstract>>
+-URL fxmlURL
+-String tViewId
+-P presenter
+-TModalPane modalPane
+-TProgressIndicator progressIndicator
+-SimpleObjectProperty~TViewState~ stateProperty
+}
+class TDynaView~M extends TModelView~{
+-String FXML$
+-String FXML2$
+-VBox tLayout;
+-StackPane tHeaderContent;
+-VBox tHeaderVerticalLayout;
+-HBox tHeaderHorizontalLayout;
+-HBox tViewTitleLayout
+-Label tViewTitle
+-ToolBar tHeaderToolBar
+-StackPane tContent
+-BorderPane tContentLayout
+-StackPane tTopContent
+-StackPane tCenterContent
+-StackPane tRightContent
+-StackPane tBottomContent
+-StackPane tLeftContent
+-StackPane tFormSpace
+}
+class TDynaGroupView~M extends TModelView~{
+-String FXML$
+}
+class TGroupView~P extends ITGroupPresenter~{
+-String FXML$
+-BorderPane tContentPane8
+-Label tGroupTitle
+-ToolBar tGroupToolbar
+-StackPane tFormSpace
+}
+class ITPresenter~V extends ITView~ {
+<<interface>>
++initialize()
++loadView()
++setViewLoaded(boolean)
++isViewLoaded() boolean 
++viewLoadedProperty() ReadOnlyBooleanProperty 
++getView() V
++setView(V)
++getModule() ITModule 
++setModule(ITModule)
++loadModelView(ITModelView)
++invalidate() boolean 
++canInvalidate() String 
+}
+class ITDynaPresenter~M extends TModelView~ {
+<<interface>>
++getDecorator() ITDecorator~TDynaPresenter~
++getBehavior() ITBehavior~M, TDynaPresenter~
++getModelClass() Class~? extends ITModel~
++canInvalidate() String 
+}
+class ITGroupPresenter~V extends ITView~ {
+<<interface>>
++lookupAndLoadModelView(M)
++lookupAndShowView(Class~M~)
++setViewTitle(String)
++getViewTitle() String 
++getGroupViewItemList() ObservableList~ITGroupViewItem~
++setGroupViewItemList(ObservableList~ITGroupViewItem~)
++viewTitleProperty() ReadOnlyStringProperty 
+	
+	
+}
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
