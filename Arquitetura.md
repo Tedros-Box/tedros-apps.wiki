@@ -635,6 +635,7 @@ TEntityModelView --|> TModelView
 
 ```mermaid
 classDiagram
+direction LR
 class ITView~P extends ITPresenter~{
 <<interface>>
 +tInitializePresenter()
@@ -820,8 +821,45 @@ class ITBehavior~M extends TModelView, P extends ITPresenter~ {
 +invalidate() boolean
 +canInvalidate() String
 }
+class TDynaPresenter~M extends TModelView~{
+-ITDecorator~TDynaPresenter~ decorator;
+-ITBehavior~M, TDynaPresenter~ behavior;
+-M modelView;
+-Class~M~ modelViewClass;
+-ObservableList~M~ modelViews;
+-Class~? extends ITModel~ modelClass;
+-TReportProcess tReportProcess;
+-TModelProcess tModelProcess;
+-TEntityProcess tEntityProcess;
+-TEjbService tEjbService;
+-TForm tForm;
+}
+class TGroupPresenter {
+-SimpleBooleanProperty viewLoadedProperty
+-SimpleStringProperty tViewTitle
+-TGroupView<ITGroupPresenter> mainView
+-ObservableList<ITGroupViewItem> groupViewItemList
+-TLanguage iEngine
+-ITModule module
+-ITGroupViewItem itemSelected
+-HBox headerPaneJoined
+-Node[] headerItensJoined
+}
 
-
+ITDynaView --|> ITView
+ITGroupView --|> ITView
+ITGroupPresenter --|> ITPresenter
+TDynaGroupView --|> TDynaView
+TDynaView --|> TView
+TDynaView ..|> ITDynaView
+TGroupView --|> TView
+TGroupView ..|> ITGroupView
+TView ..|> ITView
+TGroupPresenter ..|> ITGroupPresenter
+TDynaPresenter --|> TPresenter
+TDynaPresenter ..|> ITDynaPresenter
+TDynaPresenter --> "1" ITDecorator 
+TDynaPresenter --> "1" ITBehaviour
 ```
 
 
