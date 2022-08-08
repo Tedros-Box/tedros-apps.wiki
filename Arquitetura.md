@@ -521,7 +521,60 @@ WARNING
 
 TResult --> TState
 ```
+## Front-end
 
+### Model View
+
+```mermaid
+classDiagram
+
+class ITModelView~M extends ITModel~ {
+<<interface>>
++getDisplayProperty() SimpleStringProperty 
++removeAllListener()
++removeListener(String) T
++getListenerKeys() Map~String, Set~
++getListenerRepository() TObjectRepository 
++addListener(String, InvalidationListener)
++addListener(String, ChangeListener)
++addListener(String, MapChangeListener)
++addListener(String, SetChangeListener)
++addListener(String, ListChangeListener)
++getProperty(String) Observable 
+}
+
+class TModelView~M extends ITModel~{
+<<abstract>>
++getModelViewId() String
++setModelViewId(String)
++setId(SimpleLongProperty)*
++getId()* SimpleLongProperty 
++getDisplayProperty()* SimpleStringProperty 
+#formatFieldsToDisplay(String, ObservableValue...)
++getModel() M
++reload(M)
++reflectionHashCode(String...) int
++getLastHashCode() int
++isChanged() boolean
++lastHashCodeProperty() SimpleIntegerProperty
++loadedProperty() SimpleLongProperty 
+#registerProperty(String, Observable)
+#isClassAModel(Class) boolean 
+#isClassAnEntity(Class) boolean 
+#isClassAFileBaseModel(Class) boolean
+#isClassAFileModel(Class) boolean 
+#isClassAFileEntity(Class) boolean 
+#buildLastHashCode()
+#setLastHashCode(int)
+#setLastHashCodeProperty(SimpleIntegerProperty)
+}
+class TEntityModelView~E extends ITEntity~{
+<<abstract>>	
++getEntity() E
+}
+TModelView ..|> ITModelView
+TEntityModelView --|> TModelView
+```
 
 
 
