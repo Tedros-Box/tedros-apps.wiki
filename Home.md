@@ -10,7 +10,7 @@ Leve sempre em consideração que o sistema Tedros Box é uma caixa onde colocam
 
 # Use Cases
 
-O sistema Tedros Box esta em plena utilização pela ONG [Social Movement](www.somossocial.org.br)
+O sistema Tedros Box esta em plena utilização pela ONG [Social Movement](http://www.somossocial.org.br)
 
 Esta ONG começou durante a pandemia do Covid-19 muitas pessoas de rua que dependiam das doacoes de comida de restaurantes e das pessoas ficaram desasistidas no lock down e um grupo de amigos comecaram a preparar refeicoes em casa e distribuilas nas ruas a iniciativa deu certo e eles cresceram em voluntarios, doacoes e refeicoes distribuidas. Com este crescimento veio a necessidade de seguir um processo de trabalho que ajuda-se no gerenciamento das ações, doações, entrada e saida de produtos em estoque, recrutamento e controle dos voluntarios, mailing, termos de adesão e das informacões do web site. Com o Tedros Box foi desenvolvida uma solucão completa que atendesse a todas as necessidades do então projeto chamado Covid Sem Fome de forma rapida e gradual a solucão foi desenvolvida sem muito esforço, ouve varias iteracoes e mudancas no sistema, foram 27 versões no total, mas todas foram realizadas de forma rapida e sem muitas complicacões e quando o projeto foi registrado oficialmente como uma ONG com um novo nome, processo e web site a refatoracao do sistema Tedros e do web site foi realizado tambem sem muito esforco e complicacão.
 
