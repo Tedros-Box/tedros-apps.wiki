@@ -107,7 +107,7 @@
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
 
-- Digite o numero cuja a opção seja `com.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero 2.
+- Digite o numero cuja a opção seja `org.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero 2.
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc2.png)
 
