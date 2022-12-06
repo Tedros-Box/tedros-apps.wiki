@@ -55,14 +55,14 @@
 ...
 <dependencies>
     <dependency>
-      <groupId>com.tedros.archetype</groupId>
+      <groupId>org.tedros.archetype</groupId>
       <artifactId>tedros-startup-template-archetype</artifactId>
       <version>8-0.0.0</version>
     </dependency>
     <dependency>
-      <groupId>com.tedros.archetype</groupId>
+      <groupId>org.tedros.archetype</groupId>
       <artifactId>app-template-archetype</artifactId>
-      <version>8-1.0.0</version>
+      <version>8-2.0.0</version>
     </dependency>
 </dependencies>
 
@@ -85,16 +85,16 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <archetypes>
     <archetype>
-      <groupId>com.tedros.archetype</groupId>
+      <groupId>org.tedros.archetype</groupId>
       <artifactId>app-template-archetype</artifactId>
-      <version>8-1.0.0</version>
-      <description>Build a Tedros Box application</description>
+      <version>8-2.0.0</version>
+      <description>Build a tedros application with all required projects</description>
     </archetype>
     <archetype>
-      <groupId>com.tedros.archetype</groupId>
+      <groupId>org.tedros.archetype</groupId>
       <artifactId>tedros-startup-template-archetype</artifactId>
       <version>8-0.0.0</version>
-      <description>Build the required startup projects to run the Tedros Box</description>
+      <description>Build the required startup projects to run Tedros</description>
     </archetype>
   </archetypes>
 </archetype-catalog>
