@@ -57,12 +57,12 @@
     <dependency>
       <groupId>org.tedros.archetype</groupId>
       <artifactId>tedros-startup-template-archetype</artifactId>
-      <version>8-0.0.0</version>
+      <version>8-2.2.0</version>
     </dependency>
     <dependency>
       <groupId>org.tedros.archetype</groupId>
       <artifactId>app-template-archetype</artifactId>
-      <version>8-2.0.0</version>
+      <version>8-2.2.0</version>
     </dependency>
 </dependencies>
 
@@ -76,7 +76,7 @@
 ```
 ## Alterar ou criar o arquivo `archetype-catalog.xml` localizado na pasta `../.m2/repository` ou na raiz da pasta `.m2` em alguns casos.
 
-**Obs.** A pasta `.m2` geralmente situasse dentro da pasta do usuario do sistema operacional `c:/users/user_name` no windows por exemplo.
+**Obs.** A pasta `.m2` geralmente situasse dentro da pasta do usuário do sistema operacional `c:/users/user_name` no windows por exemplo.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -87,13 +87,13 @@
     <archetype>
       <groupId>org.tedros.archetype</groupId>
       <artifactId>app-template-archetype</artifactId>
-      <version>8-2.0.0</version>
+      <version>8-2.2.0</version>
       <description>Build a tedros application with all required projects</description>
     </archetype>
     <archetype>
       <groupId>org.tedros.archetype</groupId>
       <artifactId>tedros-startup-template-archetype</artifactId>
-      <version>8-0.0.0</version>
+      <version>8-2.2.0</version>
       <description>Build the required startup projects to run Tedros</description>
     </archetype>
   </archetypes>
@@ -101,7 +101,7 @@
 ```
 # Criar projeto para startup 
 
-## Abrir um command shell e dentro da pasta do seu workspace digitar:
+## Abrir um command shell e dentro da pasta do seu workspace e digitar:
 
 - `mvn archetype:generate -DarchetypeCatalog=local`
 
@@ -113,7 +113,7 @@
 
 - Informe o groupId, artifactId, version e package para o seu projeto.
 
-O projeto de startup devera ser criado na pasta do seu workspace em caso de Build Success. 
+O projeto de startup deverá ser criado na pasta do seu workspace em caso de Build Success. 
 
 
 
