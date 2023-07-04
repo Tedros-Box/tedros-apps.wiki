@@ -19,9 +19,9 @@ O desenvolvimento em ambos segue uma estrutura logica e bem definida de projetos
 ![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front.png)
 
 
-## Modelo
+## Topologia
 
-**Cliente x Servidor**, onde no cliente temos o sistema `Tedros Box` e no servidor um conjunto de `APIs` preparados para atender diversos cenários e necessidades corporativas.
+**Cliente x Servidor**, onde no cliente temos o sistema `Tedros Box` e no servidor um conjunto de `Ejb Beans` preparados para atender diversos cenários e necessidades corporativas.
 
 ```mermaid
 graph LR
