@@ -21,7 +21,7 @@ Development in both follows a logical and well-defined structure of projects, pa
 
 ## Model
 
-**Client x Server**, where on the client we have the `Tedros Box` system and on the server a set of `APIs` prepared to meet different scenarios and corporate needs.
+**Client x Server**, where on the client we have the `Tedros Box` system and on the server a set of `Ejb Beans` prepared to meet different scenarios and corporate needs.
 
 ```mermaid
 graph LR
@@ -50,22 +50,23 @@ B -- Result --> C
 
 The communication between these two layers is performed via JNDI through the `ServiceLocator`.
 
+
 ```mermaid
 graph TD
 A(App) --> B[/ServiceLocator/]
 B --> C[Stateless EJB Bean]
-   subgraph Application Server
-   W
-   end
+  subgraph Application Server
+  C
+  end
 ```
 ```mermaid
 classDiagram
 class ServiceLocator {
 -InitialContext ctx
 -ServiceLocator locator$
--String URL$
+-String URL$ 
 -String IP$
-+getInstance()$ ServiceLocator
++getInstance()$ ServiceLocator 
 +lookup(String) ~E~ E
 +close()
 }
