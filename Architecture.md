@@ -19,7 +19,7 @@ Development in both follows a logical and well-defined structure of projects, pa
 ![Project Structure](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front.png)
 
 
-## Model
+## Topology
 
 **Client x Server**, where on the client we have the `Tedros Box` system and on the server a set of `Ejb Beans` prepared to meet different scenarios and corporate needs.
 
