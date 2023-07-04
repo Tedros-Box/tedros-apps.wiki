@@ -37,6 +37,22 @@ B -- Result --> C
 * JavaFX 8
 * Jasper Reports 5.6.0
 
+#### Context
+```mermaid
+stateDiagram-v2
+    [*] --> TedrosBox
+    TedrosBox --> TedrosContext
+    TedrosContext --> TedrosAppManager
+    state TedrosAppManager {
+      [*]--> TAppContext
+      TAppContext --> TModuleContext
+      TAppContext --> TAppDescriptor
+      TModuleContext --> opened_TViewContext
+      TModuleContext --> TModuleDescriptor
+      TModuleDescriptor --> list_ofAll_TViewDescriptor
+      opened_TViewContext --> TViewDescriptor
+    } 
+```
 ### Server
 **Technical features**
 * Java 8
