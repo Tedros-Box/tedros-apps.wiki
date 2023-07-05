@@ -1,0 +1,450 @@
+
+## Back-end
+
+### Modelos e Entidades Base
+
+Todas as entidades de persistencia (jpa entity) e modelos (model POJO) herdam de `ITModel`.
+
+* Contratos (Interfaces)
+```mermaid
+classDiagram
+direction LR
+class ITModel {
+<<interface>>
+} 
+
+class ITEntity{
+<<interface>>
++isNew() boolean
++getId() Long
++setId(Long)
++getVersionNum() Integer
++setVersionNum(Integer)
++getLastUpdate() Date
++setLastUpdate(Date)
++getInsertDate() Date
++setInsertDate(Date)
++getOrderBy() List~String~
++addOrderBy(String)
++setOrderBy(List~String~)
+}
+class ITByteBaseModel {
+<<interface>>
++getBytes()[] byte
++setBytes([]byte)
+}
+class ITFileBaseModel {
+<<interface>>
++getFileName() String
++setFileName(String)
++getFileExtension() String
++setFileExtension(String)
++getFileSize() Long
++setFileSize(Long)
++getByte() ITByteBaseModel 
++setByte(ITByteBaseModel)
+}
+class ITByteModel{
+<<interface>>
+}
+class ITFileModel{
+<<interface>>
++getFile() File
++setFile(File)
++getByteModel() ITByteModel
++setByteModel(ITByteModel)
++getFilePath() String
++setFilePath(String)
+}
+class ITImportModel {
+<<interface>>
++getRules() String
++setRules(String)
++getFile() ITFileEntity 
++setFile(ITFileEntity)
+}
+class ITReportItemModel~M extends ITModel~{
+<<interface>>
++getModel() M
+}
+class ITReportModel~M extends ITReportItemModel~ {
+<<interface>>
++getOrderBy() String
++getOrderType() String
++getResult() List~M~
+}
+class ITFileEntity {
+<<interface>>
++getByteEntity() ITByteEntity 
++setByteEntity(ITByteEntity)
++getDescription() String
++setDescription(String)
++getOwner() String
++setOwner(String)
+}
+class ITByteEntity
+<<interface>> ITByteEntity
+class  ITIntegrable {
+<<interface>>
++setIntegratedEntityId(Long)
++setIntegratedEntity(String)
++setIntegratedModelView(String)
++setIntegratedModulePath(String)
++setIntegratedDate(Date)
++setIntegratedAppUUID(String)
++getIntegratedEntityId() Long
++getIntegratedEntity() String
++getIntegratedModelView() String
++getIntegratedModulePath() String
++getIntegratedDate() Date
++getIntegratedAppUUID() String
++getIntegratedViewName() String
++setIntegratedViewName(String)
+}
+
+ITReportModel --|> ITModel
+ITReportItemModel --|> ITModel
+ITImportModel --|> ITModel 
+ITFileEntity --|> ITEntity 
+ITFileEntity --|> ITFileBaseModel
+ITEntity --|> ITModel 
+ITByteEntity --|> ITEntity 
+ITByteEntity --|> ITByteBaseModel
+ITByteModel --|> ITModel
+ITByteModel --|> ITByteBaseModel
+ITFileModel --|> ITModel
+ITFileModel --|> ITFileBaseModel
+```
+* Implementação 
+
+Toda entidade de persistência devera estender de `TEntity`.
+
+**Obs.** A chave primaria (primary key) é de responsabilidade da super classe `TEntity` e pode ser acessado pelos métodos `get` e `set` do atributo `id`. Desta forma, se for preciso, ao invés de chaves compostas utilize chaves únicas (unique keys).
+
+```mermaid
+classDiagram
+direction LR
+class ITModel 
+<<interface>> ITModel
+class ITEntity 
+<<interface>> ITEntity 
+class ITByteBaseModel 
+<<interface>> ITByteBaseModel 
+class ITFileBaseModel 
+<<interface>> ITFileBaseModel 
+class ITByteModel
+<<interface>> ITByteModel
+class ITFileModel
+<<interface>> ITFileModel
+class ITImportModel 
+<<interface>> ITFileModel
+class ITReportItemModel~M extends ITModel~
+<<interface>> ITReportItemModel~M extends ITModel~
+class ITReportModel~M extends ITReportItemModel~ 
+<<interface>> ITReportModel~M extends ITReportItemModel~ 
+class ITFileEntity 
+<<interface>> ITFileEntity 
+class ITByteEntity
+<<interface>> ITByteEntity
+class  ITIntegrable
+<<interface>> ITIntegrable
+
+class TEntity 
+class TByteEntity
+class TFileEntity
+class TReceptiveEntity
+class TFileModel
+class TByteModel
+class TReportModel~M extends ITReportItemModel~ 
+<<abstract>> TReportModel~M extends ITReportItemModel~
+
+TReportModel ..|> ITReportModel
+
+TFileModel ..|> ITFileModel
+TByteModel ..|> ITByteModel
+
+TFileEntity --|> TEntity
+TFileEntity ..|> ITFileEntity
+TEntity ..|> ITEntity
+TByteEntity --|> TEntity
+TByteEntity ..|> ITByteEntity
+TReceptiveEntity --|> TEntity
+TReceptiveEntity ..|> ITIntegrable
+
+ITReportModel --|> ITModel
+ITReportItemModel --|> ITModel
+ITImportModel --|> ITModel 
+ITFileEntity --|> ITEntity 
+ITFileEntity --|> ITFileBaseModel
+ITEntity --|> ITModel 
+ITByteEntity --|> ITEntity 
+ITByteEntity --|> ITByteBaseModel
+ITByteModel --|> ITModel
+ITByteModel --|> ITByteBaseModel
+ITFileModel --|> ITModel
+ITFileModel --|> ITFileBaseModel
+```
+### Camada de persistência
+A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
+
+**Características técnicas:**
+- CDI Bean
+
+```mermaid
+classDiagram
+
+class ITGenericEAO~E extends ITEntity~ {
+<<interface>>
++getEntityManager() EntityManager
++findById(E) E
++find(E) E
++findAll(E) List~E~
++persist(E)
++merge(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
+
+class TGenericEAO~E extends ITEntity~{
++beforePersist(E)
++afterPersist(E)
++beforeRemove(E)
++afterRemove(E)
++beforeMerge(E)
++afterMerge(E)
++afterFind(E)
++afterListAll(List~E~)
++afterFindAll(List~E~)
++afterPageAll(List~E~)
+#executeAndGetList(ReadAllQuery) List~E~
+#executeAndGetList(CriteriaQuery) List~E~
+#executeAndGet(ReadAllQuery) T
+#executeAndGet(CriteriaQuery~T~) T
+}
+
+TGenericEAO ..|> ITGenericEAO
+```
+### Camada de negocio
+A camada de negocio ou business layer é responsável pelo tratamento da informação, se necessário, antes de ser enviada a camada de persistência. 
+Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo `persist` do `eao` senão envia para o `merge`.
+
+**Características técnicas:**
+- CDI Bean
+
+```mermaid
+classDiagram
+
+class ITGenericBO~E extends ITEntity~ {
+<<interface>>
++getEao()* ITGenericEAO~E~
++findById(E) E
++find(E) E
++findAll(E) List~E~
++save(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
+
+class TGenericBO~E extends ITEntity~{
+<<abstract>>
+}
+
+TGenericBO ..|> ITGenericBO
+```
+* Business Object responsável por ler um arquivo xls, xlsx ou csv para importação.
+```mermaid
+classDiagram
+class TImportFileEntityBO~E extends ITEntity~  {
+<<abstract>>
+#getEntityClass()* Class~E~
+#getBusinessObject()* ITGenericBO~E~
++getImportModelClass()* Class~extends ITImportModel~
++getImportRules() ITImportModel 
++importFile(ITFileEntity) List~E~
+#processCsvRow(String[]) E
+#prepareNumberValue(Class~extends Number~, String) String
+#processXlsRow(Row) E
+#isTypeOf(Class, Class)$ boolean
+}
+		
+```
+### Camada de serviços
+A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
+
+**Características técnicas:**
+- Local Stateless Bean
+- Somente os métodos `save` e `remove` requer transação
+
+```mermaid
+classDiagram
+
+class ITEjbService~E extends ITEntity~ {
+<<interface>>
++findById(E) E
++find(E) E
++findAll(E) List~E~
++save(E) E
++remove(E)
++listAll(Class~extends ITEntity~) List~E~
++pageAll(E, int, int, boolean) List~E~
++findAll(E, int, int, boolean, boolean) List~E~
++countFindAll(E, boolean) Integer
++countAll(Class~ extends ITEntity~) Long
+}
+
+class TEjbService~E extends ITEntity~{
+<<abstract>>
++getBussinesObject()* ITGenericBO~E~
+}
+
+TEjbService ..|> ITEjbService
+```
+### Camada de controle
+A camada de controle é responsável por disponibilizar os serviços externamente, isto é, o ponto de entrada e saída do backend.
+Esta camada é dividida em duas partes, dois pacotes (jar) distintos, um com as interfaces a serem disponibilizadas aos aplicativos (clientes) e outro pacote (jar) com a implementação destas interfaces. 
+
+**Características técnicas:**
+- Remote Stateless Ejb Bean
+- Não aceita transações
+
+```mermaid
+classDiagram
+direction LR
+class ITBaseController 
+<<interface>> ITBaseController 
+
+class ITSecurity {
+<<interface>>
+getSecurityController() ITSecurityController 
+}
+class ITSecurityController{
+<<interface>>
++isAccessGranted(TAccessToken) boolean
++isPolicieAllowed(TAccessToken, String, String...) boolean
+}
+
+%% Disponibiliza beans não seguros
+class ITEjbController~E extends ITEntity~ {
+<<interface>>
++findById(E) TResult
++find(E) TResult
++findAll(E) TResult~List~
++save(E) TResult
++remove(E) TResult
++listAll(Class~extends ITEntity~) TResult
++pageAll(E, int, int, boolean) TResult
++findAll(E, int, int, boolean, boolean) TResult
+}
+
+%% Disponibiliza beans seguros
+class ITSecureEjbController~E extends ITEntity~ {
+<<interface>>
++findById(TAccessToken, E) TResult
++find(TAccessToken, E) TResult
++findAll(TAccessToken, E) TResult~List~
++save(TAccessToken, E) TResult
++remove(TAccessToken, E) TResult
++listAll(Class~extends ITEntity~) TResult
++pageAll(TAccessToken, E, int, int, boolean) TResult
++findAll(TAccessToken, E, int, int, boolean, boolean) TResult
+}
+
+class ITEjbImportController~E extends ITEntity~ {
+<<interface>>
++getImportRules(TAccessToken) TResult
++importFile(TAccessToken, ITFileEntity) TResult
+}
+
+class ITEjbReportController~M extends ITModel~ {
+<<interface>>
++process(TAccessToken, M) TResult~M~
+}
+
+class TEjbController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbService~E~
+#processException(E, Exception) T
+}
+
+class TSecureEjbController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbService~E~
+#processException(TAccessToken, E, Exception) T
+#isTheCause(Throwable, Class~? extends Throwable~) boolean
+}
+
+class TEjbImportController~E extends ITEntity~{
+<<abstract>>
++getService()* ITEjbImportService~E~
+}
+
+class TSecurityController{
+-TSecurityService serv
+}
+
+ITEjbController --|> ITBaseController
+ITSecureEjbController --|> ITBaseController
+
+TEjbController ..|> ITEjbController
+TSecureEjbController ..|> ITSecureEjbController
+TSecurityController ..|> ITSecurityController
+TEjbImportController ..|> ITEjbImportController
+TEjbImportController ..|> ITSecurity
+
+```
+* **Segurança**
+
+A segurança nesta camada é definida por dois níveis:
+1. _**Autenticação**_, quando um usuário realiza login é retornado um `TAccessToken` que é solicitado nos métodos dos beans do tipo ITSecureEjbController.
+2. _**Permissão**_, os beans seguros nesta camada podem validar as permissões a nível de acesso a formulários, views, modulo e ações (salvar, remover, etc). 
+
+```mermaid
+classDiagram
+
+class TAccessToken {
+- String token
++getToken() String
+}
+```
+
+* **Retorno**
+
+Todos os métodos nesta camada retornam uma instancia de `TResult` com o resultado da operação.
+
+```mermaid
+classDiagram
+
+class TResult~E~{
+-boolean priorityMessage
+-TState state
+-String message
+-E value
+
++getState() TState
++setState(TState)
++getMessage() String
++setMessage(String)
++getValue() E
++setValue(E)
++isPriorityMessage() boolean
++setPriorityMessage(boolean)
+}
+
+class TState {
+<<enumeration>>
+SUCCESS
+ERROR
+OUTDATED
+WARNING
+}
+
+TResult --> TState
+```
