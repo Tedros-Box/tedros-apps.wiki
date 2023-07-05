@@ -325,6 +325,8 @@ Esta camada é dividida em duas partes, dois pacotes (jar) distintos, um com as 
 
 ```mermaid
 classDiagram
+
+
 direction LR
 class ITBaseController 
 <<interface>> ITBaseController 
@@ -347,9 +349,11 @@ class ITEjbController~E extends ITEntity~ {
 +findAll(E) TResult~List~
 +save(E) TResult
 +remove(E) TResult
-+listAll(Class~extends ITEntity~) TResult
++listAll(Class~E~) TResult
 +pageAll(E, int, int, boolean) TResult
 +findAll(E, int, int, boolean, boolean) TResult
++search(TSelect~E~, int, int) TResult
++search(TSelect~E~) TResult
 }
 
 %% Disponibiliza beans seguros
@@ -360,9 +364,11 @@ class ITSecureEjbController~E extends ITEntity~ {
 +findAll(TAccessToken, E) TResult~List~
 +save(TAccessToken, E) TResult
 +remove(TAccessToken, E) TResult
-+listAll(Class~extends ITEntity~) TResult
++listAll(Class~E~) TResult
 +pageAll(TAccessToken, E, int, int, boolean) TResult
 +findAll(TAccessToken, E, int, int, boolean, boolean) TResult
++search(TAccessToken, TSelect~E~, int, int) TResult
++search(TAccessToken, TSelect~E~) TResult
 }
 
 class ITEjbImportController~E extends ITEntity~ {
@@ -376,6 +382,11 @@ class ITEjbReportController~M extends ITModel~ {
 +process(TAccessToken, M) TResult~M~
 }
 
+class ITEjbChartController{
+<<interface>>
++process(TAccessToken, TParam) TResult~ITChartModel~
+}
+
 class TEjbController~E extends ITEntity~{
 <<abstract>>
 +getService()* ITEjbService~E~
@@ -386,7 +397,7 @@ class TSecureEjbController~E extends ITEntity~{
 <<abstract>>
 +getService()* ITEjbService~E~
 #processException(TAccessToken, E, Exception) T
-#isTheCause(Throwable, Class~? extends Throwable~) boolean
+#isTheCause(Throwable, Class~Throwable~) boolean
 }
 
 class TEjbImportController~E extends ITEntity~{
@@ -406,6 +417,7 @@ TSecureEjbController ..|> ITSecureEjbController
 TSecurityController ..|> ITSecurityController
 TEjbImportController ..|> ITEjbImportController
 TEjbImportController ..|> ITSecurity
+
 
 ```
 * **Segurança**
