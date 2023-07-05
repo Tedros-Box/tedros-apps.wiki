@@ -240,7 +240,6 @@ Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo
 
 ```mermaid
 classDiagram
-
 class ITGenericBO~E extends ITEntity~ {
 <<interface>>
 +getEao()* ITGenericEAO~E~
@@ -249,11 +248,14 @@ class ITGenericBO~E extends ITEntity~ {
 +findAll(E) List~E~
 +save(E) E
 +remove(E)
-+listAll(Class~extends ITEntity~) List~E~
++search(TSelect~E~ sel) List~E~
++search(TSelect~E~, int, int) List~E~
++listAll(Class~E~) List~E~
 +pageAll(E, int, int, boolean) List~E~
 +findAll(E, int, int, boolean, boolean) List~E~
 +countFindAll(E, boolean) Integer
-+countAll(Class~ extends ITEntity~) Long
++countAll(Class~E~) Long
++countSearch(TSelect~E~) Long
 }
 
 class TGenericBO~E extends ITEntity~{
@@ -296,11 +298,14 @@ class ITEjbService~E extends ITEntity~ {
 +findAll(E) List~E~
 +save(E) E
 +remove(E)
-+listAll(Class~extends ITEntity~) List~E~
++search(TSelect~E~ sel) List~E~
++search(TSelect~E~, int, int) List~E~
++listAll(Class~E~) List~E~
 +pageAll(E, int, int, boolean) List~E~
 +findAll(E, int, int, boolean, boolean) List~E~
 +countFindAll(E, boolean) Integer
-+countAll(Class~ extends ITEntity~) Long
++countAll(Class~E~) Long
++countSearch(TSelect~E~) Long
 }
 
 class TEjbService~E extends ITEntity~{
