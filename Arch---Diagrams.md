@@ -193,7 +193,7 @@ A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access 
 ```mermaid
 classDiagram
 
-class ITGenericEAO~E extends ITEntity~ {
+class ITGenericEAO~E extends ITEntity~{
 <<interface>>
 +getEntityManager() EntityManager
 +findById(E) E
@@ -202,11 +202,14 @@ class ITGenericEAO~E extends ITEntity~ {
 +persist(E)
 +merge(E) E
 +remove(E)
-+listAll(Class~extends ITEntity~) List~E~
++search(TSelect~E~ sel) List~E~
++search(TSelect~E~, int, int) List~E~
++listAll(Class~E~) List~E~
 +pageAll(E, int, int, boolean) List~E~
 +findAll(E, int, int, boolean, boolean) List~E~
 +countFindAll(E, boolean) Integer
-+countAll(Class~ extends ITEntity~) Long
++countAll(Class~E~) Long
++countSearch(TSelect~E~) Long
 }
 
 class TGenericEAO~E extends ITEntity~{
