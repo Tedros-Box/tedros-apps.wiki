@@ -1,11 +1,11 @@
 
 ## Back-end
 
-### Modelos e Entidades Base
+### Models and Base Entities
 
-Todas as entidades de persistencia (jpa entity) e modelos (model POJO) herdam de `ITModel`.
+All persistence entities (jpa entity) and models (model POJO) inherit from `ITModel`.
 
-* Contratos (Interfaces)
+* Contracts (Interfaces)
 ```mermaid
 classDiagram
 direction LR
@@ -115,11 +115,11 @@ ITByteModel --|> ITByteBaseModel
 ITFileModel --|> ITModel
 ITFileModel --|> ITFileBaseModel
 ```
-* Implementação 
+* Implementation
 
-Toda entidade de persistência devera estender de `TEntity`.
+Every persistence entity must extend from `TEntity`.
 
-**Obs.** A chave primaria (primary key) é de responsabilidade da super classe `TEntity` e pode ser acessado pelos métodos `get` e `set` do atributo `id`. Desta forma, se for preciso, ao invés de chaves compostas utilize chaves únicas (unique keys).
+**Note.** The primary key is the responsibility of the `TEntity` super class and can be accessed by the `get` and `set` methods of the `id` attribute. In this way, if necessary, instead of composite keys, use unique keys.
 
 ```mermaid
 classDiagram
@@ -184,10 +184,10 @@ ITByteModel --|> ITByteBaseModel
 ITFileModel --|> ITModel
 ITFileModel --|> ITFileBaseModel
 ```
-### Camada de persistência
-A camada de persistência ou repositórios utiliza o pattern EAO (Entity Access Object) mais conhecido como DAO (Data Access Object).
+### Persistence layer
+The persistence layer or repositories uses the EAO (Entity Access Object) pattern better known as DAO (Data Access Object).
 
-**Características técnicas:**
+**Technical features:**
 - CDI Bean
 
 ```mermaid
@@ -231,11 +231,11 @@ class TGenericEAO~E extends ITEntity~{
 
 TGenericEAO ..|> ITGenericEAO
 ```
-### Camada de negocio
-A camada de negocio ou business layer é responsável pelo tratamento da informação, se necessário, antes de ser enviada a camada de persistência. 
-Por exemplo o metodo `save` verifica a entidade e se ela for nova chama o metodo `persist` do `eao` senão envia para o `merge`.
+### Business layer
+The business layer is responsible for processing the information, if necessary, before being sent to the persistence layer.
+For example the `save` method checks the entity and if it is new it calls the `persist` method of `eao` otherwise it sends it to `merge`.
 
-**Características técnicas:**
+**Technical features:**
 - CDI Bean
 
 ```mermaid
@@ -264,7 +264,7 @@ class TGenericBO~E extends ITEntity~{
 
 TGenericBO ..|> ITGenericBO
 ```
-* Business Object responsável por ler um arquivo xls, xlsx ou csv para importação.
+* Business Object responsible for reading an xls, xlsx or csv file for import.
 ```mermaid
 classDiagram
 class TImportFileEntityBO~E extends ITEntity~  {
@@ -281,12 +281,12 @@ class TImportFileEntityBO~E extends ITEntity~  {
 }
 		
 ```
-### Camada de serviços
-A camada de serviços ou service layer é responsável pelo contexto transacional aqui é definido quais métodos precisam ou não de uma transação.
+### Services layer
+The services layer is responsible for the transactional context, here it is defined which methods need or do not need a transaction.
 
-**Características técnicas:**
+**Technical features:**
 - Local Stateless Bean
-- Somente os métodos `save` e `remove` requer transação
+- Only `save` and `remove` methods require transaction
 
 ```mermaid
 classDiagram
@@ -315,13 +315,13 @@ class TEjbService~E extends ITEntity~{
 
 TEjbService ..|> ITEjbService
 ```
-### Camada de controle
-A camada de controle é responsável por disponibilizar os serviços externamente, isto é, o ponto de entrada e saída do backend.
-Esta camada é dividida em duas partes, dois pacotes (jar) distintos, um com as interfaces a serem disponibilizadas aos aplicativos (clientes) e outro pacote (jar) com a implementação destas interfaces. 
+### Control layer
+The control layer is responsible for making services available externally, that is, the entry and exit point of the backend.
+This layer is divided into two parts, two distinct packages (jar), one with the interfaces to be made available to applications (clients) and another package (jar) with the implementation of these interfaces.
 
-**Características técnicas:**
+**Technical features:**
 - Remote Stateless Ejb Bean
-- Não aceita transações
+- Does not accept transactions
 
 ```mermaid
 classDiagram
@@ -341,7 +341,7 @@ class ITSecurityController{
 +isPolicieAllowed(TAccessToken, String, String...) boolean
 }
 
-%% Disponibiliza beans não seguros
+%% Serves insecure beans
 class ITEjbController~E extends ITEntity~ {
 <<interface>>
 +findById(E) TResult
@@ -356,7 +356,7 @@ class ITEjbController~E extends ITEntity~ {
 +search(TSelect~E~) TResult
 }
 
-%% Disponibiliza beans seguros
+%% Provides safe beans
 class ITSecureEjbController~E extends ITEntity~ {
 <<interface>>
 +findById(TAccessToken, E) TResult
@@ -420,11 +420,11 @@ TEjbImportController ..|> ITSecurity
 
 
 ```
-* **Segurança**
+* **Security**
 
-A segurança nesta camada é definida por dois níveis:
-1. _**Autenticação**_, quando um usuário realiza login é retornado um `TAccessToken` que é solicitado nos métodos dos beans do tipo ITSecureEjbController.
-2. _**Permissão**_, os beans seguros nesta camada podem validar as permissões a nível de acesso a formulários, views, modulo e ações (salvar, remover, etc). 
+Security at this layer is defined by two levels:
+1. _**Authentication**_, when a user logs in, a `TAccessToken` is returned, which is requested in the methods of beans of the ITSecureEjbController type.
+2. _**Permission**_, the secure beans in this layer can validate access level permissions to forms, views, modules and actions (save, remove, etc).
 
 ```mermaid
 classDiagram
@@ -434,10 +434,9 @@ class TAccessToken {
 +getToken() String
 }
 ```
+* **Return**
 
-* **Retorno**
-
-Todos os métodos nesta camada retornam uma instancia de `TResult` com o resultado da operação.
+All methods in this layer return a `TResult` instance with the result of the operation.
 
 ```mermaid
 classDiagram
