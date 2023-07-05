@@ -1,7 +1,31 @@
 
 ## Back-end
 
-## Save sequence diagram
+### Calling the save service
+
+Access to services on the server is performed through the ServiceLocator class.
+
+```mermaid
+sequenceDiagram
+	participant Client
+    participant ServiceLocator
+    participant IProductController
+    Client->>ServiceLocator: getInstance()
+    activate ServiceLocator
+    ServiceLocator-->>Client: instance:ServiceLocator
+    deactivate ServiceLocator
+    Client->>ServiceLocator: lookup(IProductController.JNDI_NAME)
+    activate ServiceLocator
+    ServiceLocator-->>Client: proxy:IProductController
+	deactivate ServiceLocator
+    Client->>IProductController: save(accessToken,product)
+    activate IProductController
+    IProductController-->>Client: TResult<Product>
+    deactivate IProductController
+    Client-xServiceLocator: close()
+```
+
+**Save flow in server services layer**
 
 ```mermaid
 sequenceDiagram
