@@ -271,11 +271,11 @@ class TImportFileEntityBO~E extends ITEntity~  {
 <<abstract>>
 #getEntityClass()* Class~E~
 #getBusinessObject()* ITGenericBO~E~
-+getImportModelClass()* Class~extends ITImportModel~
++getImportModelClass()* Class~ITImportModel~
 +getImportRules() ITImportModel 
 +importFile(ITFileEntity) List~E~
 #processCsvRow(String[]) E
-#prepareNumberValue(Class~extends Number~, String) String
+#prepareNumberValue(Class~Number~, String) String
 #processXlsRow(Row) E
 #isTypeOf(Class, Class)$ boolean
 }
