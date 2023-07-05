@@ -1,6 +1,37 @@
 
 ## Back-end
 
+## Save sequence diagram
+
+```mermaid
+sequenceDiagram
+    participant ProductController
+    participant ProductService
+    participant ProductBO
+    participant ProductEAO
+    ProductController->>ProductService: save(product)
+    Note over ProductController,ProductService: Opens a Transaction
+    activate ProductService
+    ProductService->>ProductBO: save(product)
+    activate ProductBO
+    alt product.isNew()==true
+    ProductBO->>ProductEAO: persist(product)
+    activate ProductEAO
+    ProductEAO-->>ProductBO: product
+    deactivate ProductEAO
+    else product.isNew()==false
+    ProductBO->>ProductEAO: merge(product)
+    activate ProductEAO
+	ProductEAO-->>ProductBO: product
+    deactivate ProductEAO
+    end
+    ProductBO-->>ProductService: product
+    deactivate ProductBO
+    ProductService-->>ProductController: product
+    Note over ProductService,ProductController: Closes the Transaction
+    deactivate ProductService
+```
+
 ### Models and Base Entities
 
 All persistence entities (jpa entity) and models (model POJO) inherit from `ITModel`.
