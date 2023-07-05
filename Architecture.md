@@ -40,18 +40,14 @@ B -- Result --> C
 #### Context
 ```mermaid
 stateDiagram-v2
-    [*] --> TedrosBox
-    TedrosBox --> TedrosContext
-    TedrosContext --> TedrosAppManager
-    state TedrosAppManager {
-      [*]--> TAppContext
+    TedrosContext --> TedrosBox
+    TedrosAppManager --> TAppContext
       TAppContext --> TModuleContext
       TAppContext --> TAppDescriptor
       TModuleContext --> opened_TViewContext
       TModuleContext --> TModuleDescriptor
       TModuleDescriptor --> list_ofAll_TViewDescriptor
       opened_TViewContext --> TViewDescriptor
-    } 
 ```
 ### Server
 **Technical features**
