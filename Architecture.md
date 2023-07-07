@@ -118,8 +118,8 @@ static final String MY_ENTITY_VIEW_ID = MNEMONIC + SEP + MY_ENTITY + SEP + VIEW;
 **All persistence or Value Object entities must inherit from ITModel.**
 
 ***Most common Value Object:***
-- ***ITImportModel***, used by file import components. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-model/src/main/java/org/tedros/extension/model/CountryImport. Java)
-- ***TReportModel***, model used in report views. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-model/src/main/java/org/tedros/extension/report/model/ PlaceReportModel.java)
+- ***ITImportModel***, used by file import components. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-model/src/main/java/org/tedros/extension/model/CountryImport.java)
+- ***TReportModel***, model used in report views. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-model/src/main/java/org/tedros/extension/report/model/PlaceReportModel.java)
 - ***TChartModel***, used by components to generate charts.
 - ***TFileModel***, used by file selection components.
 
@@ -134,10 +134,10 @@ static final String MY_ENTITY_VIEW_ID = MNEMONIC + SEP + MY_ENTITY + SEP + VIEW;
 Remote interfaces are access points to back-end service controllers.
 
 - ***ITEjbController***, access point without the need for authorization, contains the main CRUD services.
-- ***ITEjbSecureController***, access point requiring authorization, contains the main CRUD services. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb-client/src/main/java/org/tedros/sample/ejb/ controller/ISaleController.java)
+- ***ITEjbSecureController***, access point requiring authorization, contains the main CRUD services. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb-client/src/main/java/org/tedros/sample/ejb/controller/ISaleController.java)
 - ***ITEjbChartController***, access point requiring authorization, contains a service to process and return data for generating charts.
 - ***ITEjbImportController***, access point requiring authorization, contains services for importing csv and excel files. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/ controller/ICountryImportController.java)
-  - ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org /tedros/extension/server/ejb/controller/PlaceReportController.jago)
+  - ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/PlaceReportController.java)
 
 ### app-myproject-ejb
 
@@ -148,17 +148,17 @@ This project is divided into two contexts:
 ***Control layer, non-transactional ejb beans***
 
 - ***TEjbController*** implements ITEjbController
-- ***TSecureEjbController*** implements ITSecureEjbController, Example [CONTROLLER using generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/ src/main/java/org/tedros/sample/server/ejb/controller/ProductPriceController.java) and [CONTROLLER using specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/ app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/SaleController.java)
-- ***TEjbImportController*** implements ITEjbImportController. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/ controller/CountryImportController.java)
+- ***TSecureEjbController*** implements ITSecureEjbController, Example [CONTROLLER using generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/ProductPriceController.java) and [CONTROLLER using specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/SaleController.java)
+- ***TEjbImportController*** implements ITEjbImportController. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/CountryImportController.java)
 -
 
 ***Services layer, transactional ejb beans.***
-- ***TEjbService***, contains the main CRUD services. Example of [Generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server /ejb/service/SmplsService.java) and [Specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java /org/tedros/sample/server/ejb/service/SaleService.java).
+- ***TEjbService***, contains the main CRUD services. Example of [Generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SmplsService.java) and [Specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SaleService.java).
 - ***TEjbImportService***, import csv and excel files.
 
 ***Business layer.***
 
-- ***TGenericBO***, cdi bean with CRUD services, extend this class only in case of specialization or overloading of some method otherwise use the generic bean of scope @Dependent generated by archtype. Example of [Generic BO](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server /cdi/bo/SmplsBO.java) and [Specialized BO](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java /org/tedros/sample/server/cdi/bo/SaleBO.java)
+- ***TGenericBO***, cdi bean with CRUD services, extend this class only in case of specialization or overloading of some method otherwise use the generic bean of scope @Dependent generated by archtype. Example of [Generic BO](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/cdi/bo/SmplsBO.java) and [Specialized BO](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/cdi/bo/SaleBO.java)
 
 - ***TImportFileEntityBO***, cdi bean that imports csv and excel files.
 
