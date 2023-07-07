@@ -1,4 +1,4 @@
-
+## Sequence diagram
 ### Calling the save service
 
 Access to services on the server is performed through the ServiceLocator class.
@@ -53,7 +53,7 @@ sequenceDiagram
     Note over ProductService,ProductController: Closes the Transaction
     deactivate ProductService
 ```
-
+## Class diagram
 ### Models and Base Entities
 
 All persistence entities (jpa entity) and models (model POJO) inherit from `ITModel`.
