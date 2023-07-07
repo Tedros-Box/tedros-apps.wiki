@@ -164,5 +164,5 @@ Este projeto esta dividido em dois contextos:
 ***Camada de persistência***
 
 - ***TGenericEAO***, cdi bean com todos os métodos de persistência.
-[Exemplo de EAO genérico.](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samplesejb/src/main/java/org/tedros/sample/server/cdi/eao/SmplsEAO.java)
+[Exemplo de EAO genérico.](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/cdi/eao/SmplsEAO.java)
 
