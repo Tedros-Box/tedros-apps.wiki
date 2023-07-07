@@ -136,8 +136,8 @@ Remote interfaces are access points to back-end service controllers.
 - ***ITEjbController***, access point without the need for authorization, contains the main CRUD services.
 - ***ITEjbSecureController***, access point requiring authorization, contains the main CRUD services. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb-client/src/main/java/org/tedros/sample/ejb/controller/ISaleController.java)
 - ***ITEjbChartController***, access point requiring authorization, contains a service to process and return data for generating charts.
-- ***ITEjbImportController***, access point requiring authorization, contains services for importing csv and excel files. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/ controller/ICountryImportController.java)
-  - ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/PlaceReportController.java)
+- ***ITEjbImportController***, access point requiring authorization, contains services for importing csv and excel files. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/controller/ICountryImportController.java)
+- ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/PlaceReportController.java)
 
 ### app-myproject-ejb
 
@@ -165,4 +165,4 @@ This project is divided into two contexts:
 ***Persistence layer***
 
 - ***TGenericEAO***, cdi bean with all persistence methods.
-[Generic EAO example.](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/ server/cdi/eao/SmplsEAO.java)
+[Generic EAO example.](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/cdi/eao/SmplsEAO.java)
