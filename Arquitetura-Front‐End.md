@@ -7,7 +7,7 @@ O desenvolvimento de uma aplicação segue uma estrutura logica e bem definida d
 
 ## app-myproject-fx
 
-Este é projeto da aplicação a ser carregado pelo sistema Tedros.
+Este é o projeto da aplicação a ser carregado pelo sistema Tedros.
 Uma aplicação é composta por módulos e são eles que aparecem na arvore de navegação do menu e da tela principal.  Um modulo pode conter uma ou mais views de apresentação.
 
 **Tela principal com os aplicativos e seus módulos:**
@@ -18,9 +18,13 @@ Uma aplicação é composta por módulos e são eles que aparecem na arvore de n
 
 ## Estrutura e organizacão
 
-[enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png) |
+[enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png)
 
- - com.myproject.module, pacote com todos os modulos
+ - ***com.myproject.module***, pacote com todos os modulos.
+ - ***com.myproject.module.project***, pacote do modulo 'Projects' representado pela classe 'ProjectModule.java'
+ - ***com.myproject.module.project.model***, pacote com o model view do modulo representado pela classe' ProjectMV.java'
+ - ***com.myproject.start***, pacote com as configurações da aplicação representado pela classes 'AppStart.java'
+ - ***src/main/resources***, contem os arquivos properties de internacionalização com labels, textos, descrição e nomes em português e outro em inglês.
 
  
 
