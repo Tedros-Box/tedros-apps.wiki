@@ -6,14 +6,22 @@ A arquitetura do sistema Tedros foi desenhada para dar suporte a aplicações de
 O desenvolvimento de uma aplicação segue uma estrutura logica e bem definida de projetos, pacotes e classes. Estes podem ser gerados através de archetypes maven que agilizam a construção de novos projetos, veja em [Configuração](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o) como configurar estes archetypes.
 
 ## app-myproject-fx
-Este é projeto da aplicacão a ser carregado pelo sistema Tedros.
+
+Este é projeto da aplicação a ser carregado pelo sistema Tedros.
+Uma aplicação é composta por módulos e são eles que aparecem na arvore de navegação do menu e da tela principal.  Um modulo pode conter uma ou mais views de apresentação.
+
+**Tela principal com os aplicativos e seus módulos:**
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/main_view.png)
+
+**Menu lateral com os aplicativos e seus módulos:**
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/menu.png)
 
 ## Estrutura e organizacão
 
-|  |  |
-|--|--|
-| ![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png) | 
+[enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png) |
+
  - com.myproject.module, pacote com todos os modulos
- |
+
+ 
 
 
