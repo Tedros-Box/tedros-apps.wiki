@@ -28,7 +28,7 @@ Usaremos como exemplo o projeto myproject gerado pelo archetype e o alias da apl
  - ***com.myproject.start***, pacote com as configurações da aplicação representado pela classes 'AppStart.java'
  - ***src/main/resources***, contem os arquivos properties de internacionalização com labels, textos, descrição e nomes em português e outro em inglês.
 
-### Inicializacão e finalizacão de uma aplicacão
+### Inicialização de uma aplicação
 ```mermaid
 flowchart
 Lgn[User Login]
@@ -43,7 +43,128 @@ Lgn-->F1-->F2-->F3-->C{Authorized?}
 C-->|Yes| F4-->F5-->F6-->F7
 C-->|No| End[End]
 ```
+#### Configurando a aplicação
+Uma aplicação pode conter um ou mais módulos. A classe deve herdar de **ITApplication** e deve ser configurado com **@TApplication**
+```java
+@TApplication(name=MPRJKey.APP_MY_APP, 
+	module = {	
+		@TModule(type=ProjectModule.class, 
+			name=MPRJKey.MODULE_MY_APP, 
+			menu=MPRJKey.MENU_MY_APP, 
+			description=MPRJKey.MODULE_DESC_MY_APP)
+	}, packageName = "com.myproject", 
+	universalUniqueIdentifier=TConstant.UUI)
+@TResourceBundle(resourceName={"MPRJ"})
+@TSecurity(id=DomainApp.MNEMONIC, 
+	appName = MPRJKey.APP_MY_APP, 
+	allowedAccesses=TAuthorizationType.APP_ACCESS)
+public class AppStart implements ITApplication {
 
- 
+	@Override
+	public void start() {
+		// Runs at startup
+	}
 
+	@Override
+	public void stop() {
+		// Executed on exit and logout
+	}
+}
+```
+- ***@TApplication***, (obrigatório) configura a aplicação e os módulos.
+- ***@TResourceBundle***,  (opcional) configura os properties de internacionalização
+- ***@TSecurity***, (opcional) configura uma politica de autorização
+
+#### Configurando um modulo
+Um modulo pode conter uma ou mais views. A classe deve herdar de **TModule** e deve ser configurado com **@TView**
+
+```java
+@TView(items = { 
+	@TItem(title = MPRJKey.MY_APP_MY_VIEW, 
+		modelView=ProjectMV.class, model=Project.class)
+})
+@TSecurity(id=DomainApp.MYPROJECT_MODULE_ID, 
+	appName = MPRJKey.APP_MY_APP, moduleName = MPRJKey.MODULE_MY_APP, 
+	allowedAccesses=TAuthorizationType.MODULE_ACCESS)
+public class ProjectModule extends TModule {
+
+}
+```
+- ***@TView***, (obrigatório) configura as views do modulo
+- ***@TSecurity***, (opcional) configura uma politica de autorização para o modulo.
+
+#### Configurando uma view
+Para a construcão das views foi adotado o padrão MVVP (Model-View-View-Presenter)
+```mermaid
+erDiagram
+PRESENTER  ||--|{  MODEL  : contains
+MODEL  ||--|{  VIEW  : update
+VIEW  ||--|{  MODEL  : bind
+VIEW  }|--|{  PRESENTER  : uses
+```
+```mermaid
+classDiagram
+direction LR
+class  ITModel  {<<interface>>}
+class  ITEntity{<<interface>>}
+class  TEntity{Long id}
+class  ITModelView~M extends  ITModel~{
+<<interface>>
+getModel()  M
+reload(M model)
+}
+class  ITEntityModelView~E extends  ITEntity~{
+getEntity()  E
+getId()  SimpleLongProperty
+setId(SimpleLongProperty id)
+}
+class  TModelView~M extends  ITModel~{
+M model
+}
+class  TEntityModelView~E extends  ITEntity~{
+SimpleLongProperty id
+}
+class  ITView~P extends  ITPresenter~{
+<<interface>>
+gettPresenter()  P
+}
+class  ITPresenter~V extends  ITView~{
+<<interface>>
+gettView()  V
+}
+class  TPresenter~V extends  ITView~{
+V view
+}
+
+class  TView~P extends  ITPresenter~{
+P presenter
+}
+class  ITModelViewPresenter{<<interface>>}
+class  ITDynaView~M extends  TModelView~{<<interface>>}
+class  ITDynaPresenter~M extends  TModelView~{<<interface>>}
+class  ITGroupPresenter~V extends  ITView~{<<interface>>}
+class TDynaView~M extends  TModelView~
+class TDynaGroupView~M extends  TModelView~
+class TDynaPresenter~M extends  TModelView~
+class TGroupPresenter
+  
+ITEntity--|>ITModel
+TEntity..|>ITEntity
+TModelView..|>ITModelView
+TEntityModelView--|>TModelView
+TEntityModelView..|>ITEntityModelView
+  
+ITGroupPresenter--|>ITPresenter
+ITGroupPresenter--|>ITModelViewPresenter
+ITDynaPresenter--|>ITModelViewPresenter
+TPresenter..|>ITPresenter
+TDynaPresenter--|>TPresenter
+TDynaPresenter..|>ITDynaPresenter
+TGroupPresenter..|>ITGroupPresenter
+TView--|>StackPane
+TView..|>ITView
+TDynaView--|>TView
+TDynaView..|>ITDynaView
+TDynaGroupView--|>TDynaView
+```
 
