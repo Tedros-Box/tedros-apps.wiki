@@ -18,7 +18,7 @@ Uma aplicação é composta por módulos e são eles que aparecem na arvore de n
 
 ## Estrutura e organizacão
 
-[enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png)
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png)
 
  - ***com.myproject.module***, pacote com todos os modulos.
  - ***com.myproject.module.project***, pacote do modulo 'Projects' representado pela classe 'ProjectModule.java'
