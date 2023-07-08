@@ -30,9 +30,6 @@ Usaremos como exemplo o projeto myproject gerado pelo archetype e o alias da apl
 
 ### Inicializacão e finalizacão de uma aplicacão
 ```mermaid
----
-title: App start
----
 flowchart
 Lgn[User Login]
 F1[TedrosContext searches for ITApplication types marked with the TApplication annotation]
@@ -43,8 +40,8 @@ F2[TedrosAppManager builds the TAppContext]
 F6[TAppContext adds the app process list to TedrosProcessManager]
 F7[TAppContext loads the modules]
 Lgn-->F1-->F2-->F3-->C{Authorized?}
-C-->|Yes|  F4-->F5-->F6-->F7
-C-->|No|  End[End]
+C-->|Yes| F4-->F5-->F6-->F7
+C-->|No| End[End]
 ```
 
  
