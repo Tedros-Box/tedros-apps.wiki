@@ -153,17 +153,17 @@ public class ProjectMV extends TEntityModelView<Project>
 
 Por exemplo na entidade Project.java temos:
 ```java
-	@Column(length=120, nullable = false)
-	private String name;
+@Column(length=120, nullable = false)
+private String name;
 	
-	@Column(length=1024)
-	private String description;
+@Column(length=1024)
+private String description;
 ```
 E na classe ProjectMV.java teremos:
 ```java
-	private SimpleStringProperty name;
+private SimpleStringProperty name;
 	
-	private SimpleStringProperty description;
+private SimpleStringProperty description;
 ```
 Observe que mantemos o mesmo nome dos campos e o campo id não foi informado pois já se encontra declarado na super classe TEntityModelView porem nada impede de ser redeclarado novamente se precisarmos exibi-lo no formulário.
 
@@ -198,7 +198,41 @@ Observe que mantemos o mesmo nome dos campos e o campo id não foi informado poi
 	@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
 	private SimpleStringProperty description;
 ```
+4. Para configurar a view declaramos o seu presenter na classe model view, neste caso optamos por uma view que lista, filtra e pagina as entidades cadastradas.
+```java
+@TListViewPresenter(
+	page=@TPage(serviceName = IProjectController.JNDI_NAME, query = 
+			@TQuery(entity=Project.class, condition= {
+				@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
+				orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
+			),showSearch=true, showOrderBy=true),
+	presenter=@TPresenter(
+		decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
+		behavior=@TBehavior(runNewActionAfterSave=false)))
+```
+5. Precisamos agora configurar o servico Ejb responsavel pela entidade.
+```java
+@TEjbService(serviceName = IProjectController.JNDI_NAME, model=Project.class)
+```
+6. E opcionalmente configuramos as politicas de autorização para a view.
+```java
+@TSecurity(id=DomainApp.MYPROJECT_FORM_ID, appName = MPRJKey.APP_MY_APP,
+	moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
+	allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT, 
+					TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
+```
+
+
 ### Outros exemplos
+
+ - [Componentes  básico de formulário](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/BasicControlMV.java)
+ - [Componentes avançados de formulário](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/AdvancedControlMV.java)
+ - [Componentes para seleção de arquivos, imagens e pastas](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/FileControlMV.java)
+ - [Componentes para leitura, formatação e exibição de campos no formulário](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/ReaderControlMV.java)
+ - [Componentes Web e para edição de HTML](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/WebControlMV.java)
+ - [Customizando uma ação da view, exemplo: Salvar, Novo, Remover](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomActionMV.java)
+ - [Customizando o layout da view](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomDecoratorMV.java)
+ - [Acessar e configurar os componentes do formulário depois de construído](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/SettingSampleMV.java)
 
 **Exemplo programático para criação de view :**
 ```java
