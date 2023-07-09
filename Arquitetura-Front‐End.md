@@ -233,6 +233,7 @@ Observe que mantemos o mesmo nome dos campos e o campo id não foi informado poi
  - [Customizando uma ação da view, exemplo: Salvar, Novo, Remover](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomActionMV.java)
  - [Customizando o layout da view](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomDecoratorMV.java)
  - [Acessar e configurar os componentes do formulário depois de construído](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/SettingSampleMV.java)
+ - [Configurando uma view para pesquisa e paginação de entidades](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/PageSearchMV.java)
 
 **Exemplo programático para criação de view :**
 ```java
