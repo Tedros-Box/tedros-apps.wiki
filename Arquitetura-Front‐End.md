@@ -21,11 +21,11 @@ Usaremos como exemplo o projeto myproject gerado pelo archetype e o alias da apl
 
 ![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_project_front_pkg_clss.png)
 
-- ***com.myproject***, pacote principal da aplicação e contem uma interface, representado pela classe MPRJKey.class, com todas as constantes das chaves dos properties de internacionalização.
+- ***com.myproject***, pacote principal da aplicação e contem uma interface, representado pela classe 'MPRJKey.java', com todas as constantes das chaves dos properties de internacionalização.
  - ***com.myproject.module***, pacote com todos os modulos.
  - ***com.myproject.module.project***, pacote do modulo 'Projects' representado pela classe 'ProjectModule.java'
- - ***com.myproject.module.project.model***, pacote com o model view do modulo representado pela classe' ProjectMV.java'
- - ***com.myproject.start***, pacote com as configurações da aplicação representado pela classes 'AppStart.java'
+ - ***com.myproject.module.project.model***, pacote com o model view do modulo representado pela classe 'ProjectMV.java'
+ - ***com.myproject.start***, pacote com as configurações da aplicação representado pela classe 'AppStart.java'
  - ***src/main/resources***, contem os arquivos properties de internacionalização com labels, textos, descrição e nomes em português e outro em inglês.
 
 ### Inicialização de uma aplicação
@@ -94,7 +94,7 @@ public class ProjectModule extends TModule {
 - ***@TSecurity***, (opcional) configura uma politica de autorização para o modulo.
 
 #### Configurando uma view
-Para a construcão das views foi adotado o padrão MVVP (Model-View-View-Presenter)
+Antes de entrar nos detalhes de configuração precisamos entender a arquitetura e o pattern MVVP (Model-View-View-Presenter)
 ```mermaid
 erDiagram
 PRESENTER  ||--|{  MODEL  : contains
@@ -102,6 +102,32 @@ MODEL  ||--|{  VIEW  : update
 VIEW  ||--|{  MODEL  : bind
 VIEW  }|--|{  PRESENTER  : uses
 ```
+Parece complicado, mas não é, este pattern nos permite:
+
+ 1. Criar e alterar uma view apartir do presenter
+ 2. Criar e alrerar comportamentos na view apartir do presenter
+ 3. Criar e atualizar um formulário na view a partir do model
+ 4. Atualizar os campos do model através de binds com os componentes do formulário na view
+
+Vamos ver como exemplo a criacão da view usada para mostrar o usuario logado no sistema:
+```java
+public class TUserSettingsPane extends StackPane {
+
+	public TUserSettingsPane() {
+		// 1) The model, note: TUser is an ITEntity
+		TUser usr = TedrosContext.getLoggedUser();
+    	// 2) The model view, please note: here are the form and view settings
+		TUserSettingModelView umv = new TUserSettingModelView(usr);
+    	ObservableList l = FXCollections.observableArrayList(umv);
+    	// 3) The View, note: we instantiate it but who decorates and behaves it is the presenter in it.
+    	TDynaView<TUserSettingModelView> v = new TDynaView<>(TUserSettingModelView.class, l, false);
+    	v.tLoad();
+    	v.setMinHeight(420);
+		super.getChildren().add(v);
+	}
+}
+```
+
 ```mermaid
 classDiagram
 direction LR
