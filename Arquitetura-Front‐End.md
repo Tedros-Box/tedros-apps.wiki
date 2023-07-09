@@ -1,4 +1,5 @@
 
+
 # Sobre
 
 A arquitetura do sistema Tedros foi desenhada para dar suporte a aplicações de domínio, uma aplicação de domínio basicamente é desenhada para administrar somente o seu business core, por exemplo a aplicação 'Produtos e Estoque' possui módulos, views, entidades e serviços relacionados somente a produtos, entrada/saída de produtos no estoque de uma empresa. As entidades de funcionário responsável, empresa e centro de custo é importado da aplicação 'Pessoas e Empresas' cujo o contexto de domínio é gerenciar informações sobre os mais variados tipos de pessoas e empresas.
@@ -104,12 +105,102 @@ VIEW  }|--|{  PRESENTER  : uses
 ```
 Parece complicado, mas não é, este pattern nos permite:
 
- 1. Criar e alterar uma view apartir do presenter
- 2. Criar e alrerar comportamentos na view apartir do presenter
+ 1. Criar e alterar uma view através do presenter
+ 2. Criar e alrerar comportamentos na view através do presenter
  3. Criar e atualizar um formulário na view a partir do model
  4. Atualizar os campos do model através de binds com os componentes do formulário na view
 
-**Vamos ver como exemplo a criação da view usada para mostrar o usuário logado no sistema:**
+**Como exemplo usaremos o model view ProjectMV.java**
+```java
+@TEjbService(serviceName = IProjectController.JNDI_NAME, model=Project.class)
+@TListViewPresenter(
+	page=@TPage(serviceName = IProjectController.JNDI_NAME, query = 
+			@TQuery(entity=Project.class, condition= {
+				@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
+				orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
+			),showSearch=true, showOrderBy=true),
+	presenter=@TPresenter(
+		decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
+		behavior=@TBehavior(runNewActionAfterSave=false)))
+@TSecurity(id=DomainApp.MYPROJECT_FORM_ID, appName = MPRJKey.APP_MY_APP,
+	moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
+	allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT, 
+					TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
+public class ProjectMV extends TEntityModelView<Project> {
+
+	@TLabel(text=TUsualKey.NAME)
+	@TTextField(maxLength=120, required = true, 
+	node=@TNode(requestFocus=true, parse = true) )
+	private SimpleStringProperty name;
+	
+	@TLabel(text=TUsualKey.DESCRIPTION)
+	@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
+	private SimpleStringProperty description;
+	
+	public ProjectMV(Project entity) {
+		super(entity);
+		super.formatToString("%s", name);
+	}
+}
+```
+O framework Tedros fornece uma serie de componentes que nos permite configurar a view e o formulario para edicão de uma entidade de persistencia. 
+
+1. Criamos o model view 'ProjectMV.java' estendendo de TEntityModelView.java informando a entidade que sera usada: 
+```java 
+public class ProjectMV extends TEntityModelView<Project>
+```
+2.  Criamos os campos que deverá ser exibida na tela, estes devem ser os mesmos da entidade Project.java, isto é, com o mesmo nome porem com os tipos correspondentes em Property do Java Fx, exemplo: para um tipo String da entidade usamos o SimpleStringProperty no model view, veja a tabela **Model View, tipos compatíveis**
+
+Por exemplo na entidade Project.java temos:
+```java
+	@Column(length=120, nullable = false)
+	private String name;
+	
+	@Column(length=1024)
+	private String description;
+```
+E na classe ProjectMV.java teremos:
+```java
+	private SimpleStringProperty name;
+	
+	private SimpleStringProperty description;
+```
+Observe que mantemos o mesmo nome dos campos e o campo id não foi informado pois já se encontra declarado na super classe TEntityModelView porem nada impede de ser redeclarado novamente se precisarmos exibi-lo no formulário.
+
+#### Model View, tipos compatíveis
+| JavaFx Property | Java Types |
+|--|--|
+| SimpleObjectProperty | Object.class | 
+| SimpleStringProperty | String.class, Character.class, Long.class, Integer.class, Double.class, BigDecimal.class, BigInteger.class | 
+| SimpleDoubleProperty | Double.class, BigDecimal.class | 
+| SimpleBooleanProperty | Boolean.class, String.class | 
+| SimpleIntegerProperty | Integer.class | 
+| SimpleLongProperty | Long.class | 
+| SimpleFloatProperty | Float.class | 
+| TSimpleFileProperty | ITFileEntity.class, ITFileModel.class | 
+| ITObservableList | List.class, ArrayList.class | 
+| TSimpleObservableList | List.class, ArrayList.class | 
+| ObservableList | List.class, ArrayList.class | 		
+| ObservableSet | Set.class, HashSet.class | 
+| ObservableMap | Map.class, HashMap.class | 
+| SimpleListProperty | List.class, ArrayList.class | 		
+| SimpleSetProperty | Set.class, HashSet.class | 
+| SimpleMapProperty | Map.class, HashMap.class |
+
+3. Depois de criado os campos no model view podemos declarar os componentes e os labels.
+```java
+	@TLabel(text=TUsualKey.NAME)
+	@TTextField(maxLength=120, required = true, 
+	node=@TNode(requestFocus=true, parse = true) )
+	private SimpleStringProperty name;
+	
+	@TLabel(text=TUsualKey.DESCRIPTION)
+	@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
+	private SimpleStringProperty description;
+```
+### Outros exemplos
+
+**Exemplo programático para criação de view :**
 ```java
 public class TUserSettingsPane extends StackPane {
 
@@ -188,8 +279,7 @@ public class TUserSettingModelView extends TEntityModelView<TUser> {
 }
 ```
 
-
-#### Diagrama de classe
+### Diagramas
 ```mermaid
 classDiagram
 direction LR
