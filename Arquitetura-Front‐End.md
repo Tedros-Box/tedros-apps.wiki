@@ -128,7 +128,68 @@ public class TUserSettingsPane extends StackPane {
 	}
 }
 ```
+**Vamos dar uma olhada agora no model view**
+```java
+@TForm(header=ToolsKey.SECURITY_USER_FORM_NAME)
+@TPresenter(type=TDynaPresenter.class, 
+			decorator=@TDecorator(type = TUserSettingDecorator.class, 
+			buildModesRadioButton=false, saveButtonText=TFxKey.BUTTON_APPLY ),
+			behavior=@TBehavior(type=TUserSettingBehavior.class, saveOnlyChangedModels=false))
+@TEjbService(model=TUser.class, serviceName = TUserController.JNDI_NAME)
+public class TUserSettingModelView extends TEntityModelView<TUser> {
 
+	@TLabel(text=TUsualKey.NAME, font=@TFont(size=10))
+	@TTextField(maxLength=100, required=true)
+	private SimpleStringProperty name;
+	
+	
+	@TLabel(text=TUsualKey.LOGIN, font=@TFont(size=10))
+	@TTextField(maxLength=100, required=true)
+	private SimpleStringProperty login;
+	
+	@TLabel(text=TUsualKey.PASSWORD, font=@TFont(size=10))
+	@TPasswordField(required=true,
+		node=@TNode(
+			focusedProperty=@TReadOnlyBooleanProperty(
+				observableValue=@TObservableValue(
+						addListener=TEncriptPasswordChangeListener.class), 
+				parse = true), 
+		parse = true))
+	private SimpleStringProperty password;
+	
+	@TLabel(text = "#{tedros.profile}", font=@TFont(size=10))
+	@TShowField(fields=@TField(name="name"))
+	private SimpleObjectProperty<TProfile> activeProfile;
+
+	@TLabel(text = "#{tedros.language}", font=@TFont(size=10))
+	@TVRadioGroup(radio= {@TRadio(text = "English", userData = "en"),
+			@TRadio(text = "Português", userData = "pt")})
+	private SimpleStringProperty language;
+	
+	private SimpleStringProperty lastPassword;
+	
+	public TUserSettingModelView(TUser entity) {
+		super(entity);
+		copyPassword();
+		language.setValue(TedrosContext.getLocale().getLanguage());
+	}
+
+	private void copyPassword() {
+		if(password!=null && password.getValue()!=null)
+			lastPassword.setValue(password.getValue());
+	}
+	
+	@Override
+	public void reload(TUser model) {
+		super.reload(model);
+		copyPassword();
+		language.setValue(TedrosContext.getLocale().getLanguage());
+	}
+}
+```
+
+
+#### Diagrama de classe
 ```mermaid
 classDiagram
 direction LR
