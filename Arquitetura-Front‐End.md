@@ -235,7 +235,8 @@ Observe que mantemos o mesmo nome dos campos e o campo id não foi informado poi
  - [Configurando uma view para pesquisa e paginação de entidades](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/PageSearchMV.java)
  - [Criando um formulário para edição de entidade Master Detail](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/MasterDetailMV.java)
  - [Criando um formulário para entidades do tipo ITIntegrable que herdam de TReceptiveEntity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/IntegratedMV.java)
- - 
+
+
 **Para um exemplo avançado de módulos, views, formulários, inteligencia artificial e integração veja:**
 
 - [Modulo de Pedidos](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/order)
