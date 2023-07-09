@@ -1,5 +1,4 @@
 
-
 # Sobre
 
 A arquitetura do sistema Tedros foi desenhada para dar suporte a aplicações de domínio, uma aplicação de domínio basicamente é desenhada para administrar somente o seu business core, por exemplo a aplicação 'Produtos e Estoque' possui módulos, views, entidades e serviços relacionados somente a produtos, entrada/saída de produtos no estoque de uma empresa. As entidades de funcionário responsável, empresa e centro de custo é importado da aplicação 'Pessoas e Empresas' cujo o contexto de domínio é gerenciar informações sobre os mais variados tipos de pessoas e empresas.
@@ -236,7 +235,9 @@ Observe que mantemos o mesmo nome dos campos e o campo id não foi informado poi
  - [Configurando uma view para pesquisa e paginação de entidades](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/PageSearchMV.java)
  - [Criando um formulário para edição de entidade Master Detail](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/MasterDetailMV.java)
  - [Criando um formulário para entidades do tipo ITIntegrable que herdam de TReceptiveEntity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/IntegratedMV.java)
-Para um exemplo avançado de módulos, views, formulários, inteligencia artificial e integração veja:
+ - 
+**Para um exemplo avançado de módulos, views, formulários, inteligencia artificial e integração veja:**
+
 - [Modulo de Pedidos](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/order)
 - [Modulo de Vendas](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/sale)
 - [Modulo Preço de Produtos](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/price)
