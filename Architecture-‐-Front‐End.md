@@ -1,8 +1,8 @@
 # About
 
-The architecture of the Tedros system was designed to support domain applications, a domain application is basically designed to manage only its business core, for example the 'Products and Inventory' application has modules, views, entities and services related only to products, input/output of products in a company's stock. The responsible employee, company and cost center entities are imported from the 'Pessoas e Empresas' application whose domain context is to manage information about the most varied types of people and companies.
+The architecture of the Tedros system was designed to support domain applications, a domain application is basically designed to manage only its business core, for example the 'Products and Inventory' application has modules, views, entities and services related only to products, input/output of products in a company's stock. The responsible employee, company and cost center entities are imported from the 'People and Companies' application whose domain context is to manage information about the most varied types of people and companies.
 
-The development of an application follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configuration](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o) how to configure these archetypes.
+The development of an application follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configure](https://github.com/Tedros-Box/tedros-apps/wiki/Configure) how to configure these archetypes.
 
 ## app-myproject-fx
 
@@ -45,29 +45,29 @@ C-->|No| End[End]
 #### Configuring the application
 An application can contain one or more modules. The class must inherit from **ITApplication** and must be configured with **@TApplication**
 ```java
-@TApplication(name=MPRJKey.APP_MY_APP,
-module = {
-@TModule(type=ProjectModule.class,
-name=MPRJKey.MODULE_MY_APP,
-menu=MPRJKey.MENU_MY_APP,
-description=MPRJKey.MODULE_DESC_MY_APP)
-}, packageName = "com.myproject",
-universalUniqueIdentifier=TConstant.UUI)
+@TApplication(name=MPRJKey.APP_MY_APP, 
+	module = {	
+		@TModule(type=ProjectModule.class, 
+			name=MPRJKey.MODULE_MY_APP, 
+			menu=MPRJKey.MENU_MY_APP, 
+			description=MPRJKey.MODULE_DESC_MY_APP)
+	}, packageName = "com.myproject", 
+	universalUniqueIdentifier=TConstant.UUI)
 @TResourceBundle(resourceName={"MPRJ"})
-@TSecurity(id=DomainApp.MNEMONIC,
-appName = MPRJKey.APP_MY_APP,
-allowedAccesses=TAuthorizationType.APP_ACCESS)
+@TSecurity(id=DomainApp.MNEMONIC, 
+	appName = MPRJKey.APP_MY_APP, 
+	allowedAccesses=TAuthorizationType.APP_ACCESS)
 public class AppStart implements ITApplication {
 
-@Override
-public void start() {
-// Runs at startup
-}
+	@Override
+	public void start() {
+		// Runs at startup
+	}
 
-@Override
-public void stop() {
-// Executed on exit and logout
-}
+	@Override
+	public void stop() {
+		// Executed on exit and logout
+	}
 }
 ```
 - ***@TApplication***, (required) configures the application and modules.
@@ -78,13 +78,13 @@ public void stop() {
 A module can contain one or more views. The class must inherit from **TModule** and must be configured with **@TView**
 
 ```java
-@TView(items = {
-@TItem(title = MPRJKey.MY_APP_MY_VIEW,
-modelView=ProjectMV.class, model=Project.class)
+@TView(items = { 
+	@TItem(title = MPRJKey.MY_APP_MY_VIEW, 
+		modelView=ProjectMV.class, model=Project.class)
 })
-@TSecurity(id=DomainApp.MYPROJECT_MODULE_ID,
-appName = MPRJKey.APP_MY_APP, moduleName = MPRJKey.MODULE_MY_APP,
-allowedAccesses=TAuthorizationType.MODULE_ACCESS)
+@TSecurity(id=DomainApp.MYPROJECT_MODULE_ID, 
+	appName = MPRJKey.APP_MY_APP, moduleName = MPRJKey.MODULE_MY_APP, 
+	allowedAccesses=TAuthorizationType.MODULE_ACCESS)
 public class ProjectModule extends TModule {
 
 }
@@ -112,33 +112,33 @@ It sounds complicated, but it's not, this pattern allows us to:
 ```java
 @TEjbService(serviceName = IProjectController.JNDI_NAME, model=Project.class)
 @TListViewPresenter(
-page=@TPage(serviceName = IProjectController.JNDI_NAME, query =
-@TQuery(entity=Project.class, condition= {
-@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
-orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
-),showSearch=true, showOrderBy=true),
-presenter=@TPresenter(
-decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
-behavior=@TBehavior(runNewActionAfterSave=false)))
+	page=@TPage(serviceName = IProjectController.JNDI_NAME, query = 
+			@TQuery(entity=Project.class, condition= {
+				@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
+				orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
+			),showSearch=true, showOrderBy=true),
+	presenter=@TPresenter(
+		decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
+		behavior=@TBehavior(runNewActionAfterSave=false)))
 @TSecurity(id=DomainApp.MYPROJECT_FORM_ID, appName = MPRJKey.APP_MY_APP,
-moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
-allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT,
-TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
+	moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
+	allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT, 
+					TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
 public class ProjectMV extends TEntityModelView<Project> {
 
-@TLabel(text=TUsualKey.NAME)
-@TTextField(maxLength=120, required = true,
-node=@TNode(requestFocus=true, parse = true) )
-private SimpleStringProperty name;
-
-@TLabel(text=TUsualKey.DESCRIPTION)
-@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
-private SimpleStringProperty description;
-
-public ProjectMV(Project entity) {
-super(entity);
-super.formatToString("%s", name);
-}
+	@TLabel(text=TUsualKey.NAME)
+	@TTextField(maxLength=120, required = true, 
+	node=@TNode(requestFocus=true, parse = true) )
+	private SimpleStringProperty name;
+	
+	@TLabel(text=TUsualKey.DESCRIPTION)
+	@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
+	private SimpleStringProperty description;
+	
+	public ProjectMV(Project entity) {
+		super(entity);
+		super.formatToString("%s", name);
+	}
 }
 ```
 The Tedros framework provides a series of components that allow us to configure the view and the form for editing a persistence entity.
@@ -187,26 +187,26 @@ Note that we keep the same field names and the id field was not informed as it i
 
 3. After creating the fields in the model view, we can declare the components and labels.
 ```java
-@TLabel(text=TUsualKey.NAME)
-@TTextField(maxLength=120, required = true,
-node=@TNode(requestFocus=true, parse = true) )
-private SimpleStringProperty name;
-
-@TLabel(text=TUsualKey.DESCRIPTION)
-@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
-private SimpleStringProperty description;
+	@TLabel(text=TUsualKey.NAME)
+	@TTextField(maxLength=120, required = true, 
+	node=@TNode(requestFocus=true, parse = true) )
+	private SimpleStringProperty name;
+	
+	@TLabel(text=TUsualKey.DESCRIPTION)
+	@TTextAreaField(maxLength=1024, wrapText=true, prefRowCount=4)
+	private SimpleStringProperty description;
 ```
 4. To configure the view, we declare its presenter in the model view class, in this case we opted for a view that lists, filters and pages the registered entities.
 ```java
 @TListViewPresenter(
-page=@TPage(serviceName = IProjectController.JNDI_NAME, query =
-@TQuery(entity=Project.class, condition= {
-@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
-orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
-),showSearch=true, showOrderBy=true),
-presenter=@TPresenter(
-decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
-behavior=@TBehavior(runNewActionAfterSave=false)))
+	page=@TPage(serviceName = IProjectController.JNDI_NAME, query = 
+			@TQuery(entity=Project.class, condition= {
+				@TCondition(field = "name", operator=TCompareOp.LIKE, label=TUsualKey.NAME)},
+				orderBy= {@TOrder(label = TUsualKey.NAME, field = "name")}
+			),showSearch=true, showOrderBy=true),
+	presenter=@TPresenter(
+		decorator=@TDecorator(viewTitle=MPRJKey.MY_APP_MY_VIEW),
+		behavior=@TBehavior(runNewActionAfterSave=false)))
 ```
 5. Now we need to configure the Ejb service responsible for the entity.
 ```java
@@ -215,31 +215,31 @@ behavior=@TBehavior(runNewActionAfterSave=false)))
 6. And optionally configure the authorization policies for the view.
 ```java
 @TSecurity(id=DomainApp.MYPROJECT_FORM_ID, appName = MPRJKey.APP_MY_APP,
-moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
-allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT,
-TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
+	moduleName = MPRJKey.MODULE_MY_APP, viewName = MPRJKey.MY_APP_MY_VIEW,
+	allowedAccesses={TAuthorizationType.VIEW_ACCESS, TAuthorizationType.EDIT, 
+	TAuthorizationType.SAVE, TAuthorizationType.DELETE, TAuthorizationType.NEW})
 ```
 
 
 ### Another examples
 
-  - [Basic Form Components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/ module/control/model/BasicControlMV.java)
-  - [Advanced Form Components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/ module/control/model/AdvancedControlMV.java)
-  - [Components for selecting files, images and folders](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org /tedros/samples/module/control/model/FileControlMV.java)
-  - [Components for reading, formatting and displaying fields in the form](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java /org/tedros/samples/module/control/model/ReaderControlMV.java)
-  - [Web and HTML editing components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros /samples/module/control/model/WebControlMV.java)
-  - [Customizing a view action, example: Save, New, Remove](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main /java/org/tedros/samples/module/entity/model/CustomActionMV.java)
-  - [Customizing view layout](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples /module/entity/model/CustomDecoratorMV.java)
-  - [Access and configure form components once built](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/ org/tedros/samples/module/entity/model/SettingSampleMV.java)
-  - [Configuring a view for searching and paging entities](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org /tedros/samples/module/entity/model/PageSearchMV.java)
-  - [Creating a form for editing Master Detail entity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org /tedros/samples/module/entity/model/MasterDetailMV.java)
-  - [Creating a form for entities of type ITIntegrable that inherit from TReceptiveEntity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/ java/org/tedros/samples/module/entity/model/IntegratedMV.java)
+  - [Basic Form Components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/BasicControlMV.java)
+  - [Advanced Form Components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/AdvancedControlMV.java)
+  - [Components for selecting files, images and folders](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/FileControlMV.java)
+  - [Components for reading, formatting and displaying fields in the form](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/ReaderControlMV.java)
+  - [Web and HTML editing components](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/control/model/WebControlMV.java)
+  - [Customizing a view action, example: Save, New, Remove](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomActionMV.java)
+  - [Customizing view layout](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/CustomDecoratorMV.java)
+  - [Access and configure form components once built](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/SettingSampleMV.java)
+  - [Configuring a view for searching and paging entities](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/PageSearchMV.java)
+  - [Creating a form for editing Master Detail entity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/MasterDetailMV.java)
+  - [Creating a form for entities of type ITIntegrable that inherit from TReceptiveEntity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/IntegratedMV.java)
   -
 **For an advanced example of modules, views, forms, artificial intelligence and integration see:**
 
-- [Orders Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module /order)
-- [Sales Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module /sale)
-- [Product Pricing Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/ module/price)
+- [Orders Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/order)
+- [Sales Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/sale)
+- [Product Pricing Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/price)
 
 ### MVVP pattern class diagram
 ```mermaid
