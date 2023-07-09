@@ -234,7 +234,8 @@ Note that we keep the same field names and the id field was not informed as it i
   - [Configuring a view for searching and paging entities](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/PageSearchMV.java)
   - [Creating a form for editing Master Detail entity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/MasterDetailMV.java)
   - [Creating a form for entities of type ITIntegrable that inherit from TReceptiveEntity](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/entity/model/IntegratedMV.java)
-  -
+
+
 **For an advanced example of modules, views, forms, artificial intelligence and integration see:**
 
 - [Orders Module](https://github.com/Tedros-Box/tedros-apps/tree/master/app-samples/app-samples-fx/src/main/java/org/tedros/samples/module/order)
