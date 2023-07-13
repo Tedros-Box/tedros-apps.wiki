@@ -68,7 +68,7 @@ Remote interfaces are access points to back-end service controllers.
 - ***ITEjbSecureController***, access point requiring authorization, contains the main CRUD services. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb-client/src/main/java/org/tedros/sample/ejb/controller/ISaleController.java)
 - ***ITEjbChartController***, access point requiring authorization, contains service to process and return data for chart generation.
 - ***ITEjbImportController***, access point so requiring authorization, contains services for importing csv and excel files. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/controller/ICountryImportController.java)
-  - ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/PlaceReportController.java)
+- ***ITEjbReportController***, access point requiring authorization, contains service to process and return data for report generation. Example of [Interface](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb-client/src/main/java/org/tedros/extension/ejb/controller/IPlaceReportController.java) and [Implementation](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/PlaceReportController.java)
 
 ### app-myproject-ejb
 
@@ -81,7 +81,6 @@ This project is divided into two contexts:
 - ***TEjbController*** implements ITEjbController
 - ***TSecureEjbController*** implements ITSecureEjbController, Example [CONTROLLER using generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/ProductPriceController.java) and [CONTROLLER using specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/SaleController.java)
 - ***TEjbImportController*** implements ITEjbImportController. [Example](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/CountryImportController.java)
--
 
 ***Services layer, transactional ejb beans.***
 - ***TEjbService***, contains the main CRUD services. Example of [Generic SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SmplsService.java) and [Specialized SERVICE](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SaleService.java).
