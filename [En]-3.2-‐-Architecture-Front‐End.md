@@ -2,7 +2,7 @@
 
 The architecture of the Tedros system was designed to support domain applications, a domain application is basically designed to manage only its business core, for example the 'Products and Inventory' application has modules, views, entities and services related only to products, input/output of products in a company's stock. The responsible employee, company and cost center entities are imported from the 'People and Companies' application whose domain context is to manage information about the most varied types of people and companies.
 
-The development of an application follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configure](https://github.com/Tedros-Box/tedros-apps/wiki/Configure) how to configure these archetypes.
+The development of an application follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configure](https://github.com/Tedros-Box/tedros-apps/wiki/%5BEn%5D-1-%E2%80%90-Configure) how to configure these archetypes.
 
 ## app-myproject-fx
 
