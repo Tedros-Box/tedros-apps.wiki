@@ -2,7 +2,7 @@
 
 The technologies and architecture standards used in this layer seek to follow the best practices in the development of corporate software.
 
-Development follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configure](https://github.com/Tedros-Box/tedros-apps/wiki/Configure) how to configure these archetypes.
+Development follows a logical and well-defined structure of projects, packages and classes. These can be generated through maven archetypes that streamline the construction of new projects, see [Configure](https://github.com/Tedros-Box/tedros-apps/wiki/%5BEn%5D-1-%E2%80%90-Configure) how to configure these archetypes.
 
 * Example of project structure generated through archetype:
 
