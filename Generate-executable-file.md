@@ -9,17 +9,16 @@
 
 ## Generating the executable file:
 
-1. Open the pom.xml file of the **startup-tedros-box** project and change the declaration **mainClass** with the path of the Main.java class, in the case of our example we should change it to **com.myproject .Main**
+1. Open the pom.xml file of the **startup-tedros-box** project and change the declaration **mainClass** with the path of the Main.java class, in the case of our example we should change it to **com.myproject.Main**
 
 ``` xml
 <artifactId>maven-assembly-plugin</artifactId>
-<configuration>
-<archive>
-<manifest>
-<mainClass>com.myproject.Main</mainClass>
-</manifest>
-</archive>
-...
+  <configuration>
+    <archive>
+      <manifest>	
+        <mainClass>com.myproject.Main</mainClass>
+      </manifest>
+    </archive>
 ```
 2. Run the ***mvn clean package*** command on the project
 
@@ -32,7 +31,7 @@ In this file is the *javapackager* command, change the following properties:
 - **srcfiles**, change with the name of the jar generated in the target folder, in our example the jar generated is **startup-tedros-box-1.0.0-jar-with-dependencies.jar**
 - **appclass**, change with the Main.java class path of the project, in our example it is **com.myproject.Main**
 
-javapackager -deploy -BsystemWide=true -BappVersion=8.5 -Bicon="tedrosico.ico" -BshortcutHint=true -BuserJvmOptions=-Xmx=512m -BuserJvmOptions=-Xms=512m -**Bruntime**="***C: \Program Files\Java\jre1.8.0_261***" -native exe -outdir packages -outfile TedrosBox -srcdir target -**srcfiles** ***startup-tedros-box-1.0.0-jar-with-dependencies .jar*** -**appclass** ***com.myproject.Main*** -name "TedrosBox" -title "TedrosBox" -vendor "Tedros"
+javapackager -deploy -BsystemWide=true -BappVersion=8.5 -Bicon="tedrosico.ico" -BshortcutHint=true -BuserJvmOptions=-Xmx=512m -BuserJvmOptions=-Xms=512m -**Bruntime**="***C:\Program Files\Java\jre1.8.0_261***" -native exe -outdir packages -outfile TedrosBox -srcdir target -**srcfiles** ***startup-tedros-box-1.0.0-jar-with-dependencies.jar*** -**appclass** ***com.myproject.Main*** -name "TedrosBox" -title "TedrosBox" -vendor "Tedros"
 
 4. Once changed, copy the command and open a command shell in the root folder of the project **startup-tedros-box\\** exactly where the file **javafxpackager.txt** is located, paste the command and execute.
 
