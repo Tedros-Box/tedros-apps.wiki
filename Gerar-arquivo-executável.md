@@ -14,13 +14,12 @@
 
 ```xml
 <artifactId>maven-assembly-plugin</artifactId>
-	<configuration>
-		<archive>
-			<manifest>	
-				<mainClass>com.myproject.Main</mainClass>
-			</manifest>
-		</archive>
-...
+  <configuration>
+    <archive>
+      <manifest>	
+        <mainClass>com.myproject.Main</mainClass>
+      </manifest>
+    </archive>
 ```
 2. Execute o comando ***mvn clean package*** no projeto
 
