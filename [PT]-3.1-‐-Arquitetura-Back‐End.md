@@ -81,7 +81,6 @@ Este projeto esta dividido em dois contextos:
 - ***TEjbController*** implementa ITEjbController
 - ***TSecureEjbController*** implementa ITSecureEjbController, Exemplo de [CONTROLLER usando SERVICE genérico](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/ProductPriceController.java) e [CONTROLLER usando SERVICE especializado](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/controller/SaleController.java)
 - ***TEjbImportController*** implementa ITEjbImportController. [Exemplo](https://github.com/Tedros-Box/tedros-apps/blob/master/app-extensions/app-extensions-ejb/src/main/java/org/tedros/extension/server/ejb/controller/CountryImportController.java)
-- 
 
 ***Camada de serviços, ejb beans transacionais.***
 - ***TEjbService***, contem os principais serviços CRUD. Exemplo de [SERVICE genérico](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SmplsService.java) e [SERVICE especializado](https://github.com/Tedros-Box/tedros-apps/blob/master/app-samples/app-samples-ejb/src/main/java/org/tedros/sample/server/ejb/service/SaleService.java).
