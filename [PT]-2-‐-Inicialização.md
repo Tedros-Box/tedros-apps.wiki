@@ -1,6 +1,6 @@
 # Sobre
 
-Em [Configuração](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o) foi explicado como configurar o maven, instalar e executar o archetype para criação do projeto de startup (inicialização).
+Em [Configuração](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configura%C3%A7%C3%A3o) foi explicado como configurar o maven, instalar e executar o archetype para criação do projeto de startup (inicialização).
 
 Em nosso exemplo foi criado o projeto myproject e agora vamos iniciar o banco de dados o servidor de aplicações e o sistema Tedros Box.
 
