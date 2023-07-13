@@ -3,7 +3,7 @@
 
 - JRE 8.x
 - [Innosetup-5.5.9](https://files.jrsoftware.org/is/5/innosetup-5.5.9.exe) ou [Outra alternativa](https://github.com/Tedros-Box/tedros-apps/blob/master/zips/innosetup-5.5.9.zip) instalado.
-- [Projeto Startup criado](https://github.com/Tedros-Box/tedros-apps/wiki/Configura%C3%A7%C3%A3o#criar-projeto-para-startup)
+- [Projeto Startup criado](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configura%C3%A7%C3%A3o#criar-projeto-para-startup)
 
 
 # Java packager
