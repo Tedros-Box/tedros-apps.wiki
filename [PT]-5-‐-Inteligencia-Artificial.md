@@ -188,7 +188,7 @@ Repare que na classe ```Content``` detalhamos não apenas o designo de cada camp
 O sistema Tedros irá carregar automaticamente todos os sub tipos de ```TFunction``` sendo assim basta criarmos a classe para que ela seja carregada e pronta para ser usada pela inteligencia artificial.
 
 ## Funções de sistema 
-- **get_edited_model**, possibilita  a inteligencia artificial solicitar a entidade ou modelo em edição pelo usuário.
+- **get_edited_model**, possibilita  a inteligencia artificial solicitar o  modelo/entidade em edição pelo usuário.
 ```java
 return new TFunction<Empty>("get_edited_model", "Returns the entity model being edited by the user, "
 		+ "call this to help the user with entered data", 
@@ -220,7 +220,7 @@ return new TFunction<CallView>("get_model",
 		});
 }
 ```
-- **call_view**, possibilita a inteligencia artificial solicitar que uma determinada View seja aberta ara o usuário.
+- **call_view**, possibilita a inteligencia artificial solicitar ao sistema que uma determinada View seja aberta ao usuário.
 ```java 
 return new TFunction<CallView>("call_view", 
 	"Opens a view. Important: Before calling this, make sure the viewPath exists, for that call the function list_system_views", 
@@ -242,7 +242,7 @@ return new TFunction<CallView>("call_view",
 		return new Response(sb.toString());
 });
 ```
-- **list_system_views**, possibilita a inteligencia artificial solicitar uma lista com informações de todas as Views dos aplicativos disponíveis no sistema como o nome, descrição, permissão do usuário, o caminho necessário para que possam ser abertas mais o aplicativo e o modulo a que pertencem.
+- **list_system_views**, possibilita a inteligencia artificial solicitar uma lista com informações de todas as Views dos aplicativos disponíveis no sistema. Com nome, descrição, permissão do usuário, o caminho necessário para que possam ser abertas, o aplicativo e o modulo a que pertencem.
 ```java
 public static TFunction<Empty> listAllViewsFunction() {
 	ViewCatalog log = new ViewCatalog();
