@@ -25,7 +25,7 @@ Com a API Key em mãos acesse o sistema Tedros e em **Preferencias** configure a
 
 ## Funções
 
-Para que a inteligencia artificial possa interagir com o sistema precisamos criar funções bem detalhadas para que ela possa saber o que pode fazer no sistema de acordo com o contexto da conversa que ela esta tendo com o usuário. Para isso basta criarmos uma classe que estenda de ```org.tedros.ai.function.TFunction<T>```  onde o parâmetro genérico ```<T>``` deve ser o tipo do objeto ao qual a inteligencia artificial deverá passar como parâmetro de entrada na nossa  função. Utilize a classe ```org.tedros.ai.function.model.Empty``` para funções que não precise de nenhuma informação adicional.
+Para que a inteligencia artificial possa interagir com o sistema precisamos lhe fornecer funções bem detalhadas para que ela possa saber o que pode fazer no sistema de acordo com o contexto da conversa que ela esta tendo com o usuário. Para isso basta criarmos uma classe que estenda de ```org.tedros.ai.function.TFunction<T>```  onde o parâmetro genérico ```<T>``` deve ser o tipo do objeto ao qual a inteligencia artificial deverá passar como parâmetro de entrada na nossa  função. Utilize a classe ```org.tedros.ai.function.model.Empty``` para funções que não precise de nenhuma informação adicional.
 
 *Assinatura do construtor:*
 ```java
