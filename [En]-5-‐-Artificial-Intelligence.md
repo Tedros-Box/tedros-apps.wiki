@@ -27,7 +27,7 @@ With the API Key in hand, access the Tedros system and in **Preferences** config
 
 So that the artificial intelligence can interact with the system, we need to provide it with very detailed functions so that it can know what it can do in the system according to the context of the conversation it is having with the user. To do this, just create a class that extends from ```org.tedros.ai.function.TFunction<T>``` where the generic type ```<T>``` must be the object to which the artificial intelligence should pass as an input parameter to the function. Use the ```org.tedros.ai.function.model.Empty``` class for functions that don't need any additional information.
 
-*Signature of builder:*
+*The Constructor Signature:*
 ```java
 public TFunction(String name, String description, Class<T> model, Function<T, Object> callback)
 ```
