@@ -33,8 +33,8 @@ public TFunction(String name, String description, Class<T> model, Function<T, Ob
 ```
 - **name**, nome da função, procure usar underscore "_" para separar as palavras, procure nomes sugestivos e curtos
 - **description**, uma breve descrição porem bem contextualizada 
-- **model**, o tipo que a inteligencia terá que retornar para a funcão.
-- **callback**, a implementação da função que sera chamada pela inteligencia artificial.
+- **model**, o tipo do objeto que a inteligencia artificial terá que retornar para a função.
+- **callback**, a implementação da função que será chamada pela inteligencia artificial.
 
 ### Função sem parâmetro de entrada
 
