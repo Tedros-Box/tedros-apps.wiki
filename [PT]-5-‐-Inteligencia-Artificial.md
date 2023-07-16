@@ -19,9 +19,9 @@ Com a API Key em mãos acesse o sistema Tedros e em **Preferencias** configure a
  
  O sistema Tedros possui uma interface chamada Teros para integração com a inteligencia artificial da OpenAi que pode ser usado tanto na camada de front-end quanto na de back-end. 
  No front-end temos um chat localizado ao lado da barra de navegação que se integra a inteligencia artificial diretamente sem passar pelo back-end e foi desenhado para interagir com o sistema através de funções que falaremos logo a seguir.  E para aproveitar da melhor forma possível os serviços da OpenAi foi criado o modulo Teros que fornece as views listadas abaixo e que são requisitadas ao back-end, isto é, a integração com os serviços da OpenAi é realizada nesta camada e toda interação pode ser salva. 
-- Criar imagem, utilizando o modelo Dall-e da OpenAi fornece um prompt para que o usuário descreva a imagem que deseja ser criada e também a quantidade de variações.
-- Faça Perguntas, fornece uma conclusão prevista para uma pergunta do usuário que pode ajustar os parâmetros assertividade da resposta.
-- Chat, este chat não interage com o sistema mas permite ao usuário criar e salvar todas as conversas.
+- **Criar imagem**, utilizando o modelo Dall-e da OpenAi fornece um prompt para que o usuário descreva a imagem que deseja ser criada e também a quantidade de variações.
+- **Faça Perguntas**, fornece uma conclusão prevista para uma pergunta do usuário, este pode ajustar parâmetros para melhorar  a assertividade da resposta.
+- **Chat**, este chat não interage com o sistema mas permite ao usuário criar e salvar todas as conversas.
 
 ## Funções
 
