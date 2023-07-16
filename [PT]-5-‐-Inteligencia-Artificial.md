@@ -38,7 +38,7 @@ public TFunction(String name, String description, Class<T> model, Function<T, Ob
 
 ### Função sem parâmetro de entrada
 
-Exemplo de uma função sem parâmetro de entrada, isto é,  esta função não precisa de nenhuma informação adicional por parte da inteligencia artificial. a inteligencia artificial irá chamar esta função que retorna uma lista de produtos com preço cadastrados no sistema quando o usuário perguntar qualquer coisa relacionado a preço de produtos.
+Exemplo de uma função sem parâmetro de entrada, isto é,  esta função não precisa de nenhuma informação adicional por parte da inteligencia artificial. Por exemplo, a função abaixo que retorna uma lista de produtos com preço cadastrados no sistema será chamada pela inteligencia artificial quando o usuário perguntar qualquer coisa relacionado a preço de produtos.
 
 ```java
 public class ListProductPriceAiFunction extends TFunction<Empty> {
