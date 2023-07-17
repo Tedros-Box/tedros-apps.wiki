@@ -99,18 +99,77 @@
    </archetypes>
 </archetype-catalog>
 ```
-# Create project for startup
+# Create application project
 
-## Open a command shell and inside your workspace folder and type:
+An application project contains all the projects needed to develop a new application.
 
-- `mvn archetype:generate -DarchetypeCatalog=local`
+## Running archetype
+
+Open a command shell and inside your workspace folder do:
+
+1. Run: `mvn archetype:generate -DarchetypeCatalog=local`
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
 
-- Enter the number whose option is `org.tedros.archetype:tedros-startup-template-archetype`, in this case the number 2.
+2. Enter the number whose option is `org.tedros.archetype:app-template-archetype`, in this case the number **1**.
+
+3. Initially inform the groupId, artifactId, version and package with any value, ```x``` for example and when the confirmation message appears, type ```n``` and press ``` Enter``` because in this first step not all the properties we need are displayed.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project3.png)
+
+4. Now definitely inform the properties according to your project. Below are the values used in our example project.
+- groupId: ```com.myproject```
+- artifactId: ```app-myproject```
+- version: ```1.0.0```
+- package: ``` ``` **(Just hit Enter)**
+- a1_developer_name: ```Davis Dun```
+- a2_developer_email: ```tedrosbox@gmail.com```
+- a3_organization_name: ```Tedros```
+- b1_db_schema: ```tedros_apps```
+- b2_db_table: ```Project```
+- b3_jpa_entity: ```Project```
+- b4_entity_constant_name: ```PROJECT```
+- b5_app_mnemonic: ```MYPRJ```
+- b6_persistent_unit: ```tedros_core_pu``` **(Just hit Enter)**
+- b7_datasource_name: ```tedrosDataSource``` **(Just hit Enter)**
+- c1_app_name: ```My First Project```
+- c2_module_name: ```Projects```
+- c3_module_package_alias: ```prjcts```
+- c4_view_name: ```Edit Project```
+- c5_resource_key_alias: ```MyPrj```
+- packageName: ``` ``` **(Just hit Enter)**
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project_4.png)
+
+5. Confirm by typing ```y``` and press ```Enter```
+6. A **BUILD SUCCESS** message should appear.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project6.png)
+
+7. Open Eclipse and import the created projects:
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project0.png)
+
+8. All projects, packages and the minimum of classes to start the development of an application are ready.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project1.png)
+
+# Create project for startup
+
+A startup project contains all the projects needed to create and initialize the database, application server and Tedros system.
+
+## Running archetype
+
+Open a command shell and inside your workspace folder do:
+
+1. Run: `mvn archetype:generate -DarchetypeCatalog=local`
+
+![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
+
+2. Enter the number whose option is `org.tedros.archetype:tedros-startup-template-archetype`, in this case the number **2**.
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc2.png)
 
-- Enter the groupId, artifactId, version and package for your project.
+3. Enter the **groupId**, **artifactId**, **version** and **package** for your project.
 
-The startup project must be created in your workspace folder in case of Build Success.
+The startup project must be created in your workspace folder in case of **BUILD SUCCESS**.
