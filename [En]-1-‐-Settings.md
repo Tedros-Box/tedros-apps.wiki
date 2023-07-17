@@ -46,7 +46,7 @@
      <activeProfile>github</activeProfile>
 </activeProfiles>
 ```
-# install archetypes
+# Install archetypes
 
 1. Create a maven project in your IDE and include the archetypes dependencies:
 
