@@ -1,7 +1,7 @@
 
 # Configurar repositório Maven
 
-## Alterar o arquivo settings.xml na pasta conf do maven para inserir o repositório:
+- Altere o arquivo ```settings.xml``` na pasta conf do maven para inserir o repositório:
 
 ```xml
 <servers>
@@ -49,7 +49,7 @@
 ```
 # Instalar archetypes
 
-## Criar um projeto maven no seu IDE e incluir as dependências dos archetypes:
+1. Crie um projeto maven no seu IDE e inclua as dependências dos archetypes:
 
 ```xml
 <packaging>jar</packaging>
@@ -75,9 +75,9 @@
     </repository>
 </repositories>
 ```
-## Alterar ou criar o arquivo `archetype-catalog.xml` localizado na pasta `../.m2/repository` ou na raiz da pasta `.m2` em alguns casos.
+2. Altere ou crie o arquivo ```archetype-catalog.xml``` localizado na pasta ```../.m2/repository``` ou na raiz da pasta ```.m2``` em alguns casos.
 
-**Obs.** A pasta `.m2` geralmente situasse dentro da pasta do usuário do sistema operacional `c:/users/user_name` no windows por exemplo.
+**Obs.** A pasta ```.m2``` geralmente situasse dentro da pasta do usuário do sistema operacional ```c:/users/user_name``` no windows por exemplo.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
