@@ -1,3 +1,4 @@
+
 # Configurar repositório Maven
 
 ## Alterar o arquivo settings.xml na pasta conf do maven para inserir o repositório:
@@ -99,22 +100,77 @@
   </archetypes>
 </archetype-catalog>
 ```
-# Criar projeto para startup 
+# Criar projeto de aplicação
 
-## Abrir um command shell e dentro da pasta do seu workspace e digitar:
+Um projeto de aplicação contem todos os projetos necessários para o desenvolvimento de uma nova aplicação.
 
-- `mvn archetype:generate -DarchetypeCatalog=local`
+## Executando archetype
+
+Abra um command shell e dentro da pasta do seu workspace faça:
+
+1. Execute: `mvn archetype:generate -DarchetypeCatalog=local`
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
 
-- Digite o numero cuja a opção seja `org.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero 2.
+2. Digite o numero cuja a opção seja `org.tedros.archetype:app-template-archetype`, neste caso o numero **1**.
+
+3. Inicialmente informe o groupId, artifactId, version e package com qualquer valor, ```x``` por exemplo e quando aparecer a mensagem de confirmação digite ```n``` e tecle``` Enter``` pois nesta primeira etapa não são apresentadas todas as propriedades que precisamos.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project3.png)
+
+4. Agora, definitivamente, informe as propriedades de acordo com o seu projeto. Segue abaixo os valores usados em nosso projeto de exemplo.
+- groupId: ```com.myproject```
+- artifactId: ```app-myproject```
+- version: ```1.0.0```
+- package: ``` ```  **(Apenas tecle Enter)**
+- a1_developer_name: ```Davis Dun```
+- a2_developer_email: ```tedrosbox@gmail.com```
+- a3_organization_name: ```Tedros```
+- b1_db_schema: ```tedros_apps```
+- b2_db_table: ```Project```
+- b3_jpa_entity: ```Project```
+- b4_entity_constant_name: ```PROJECT```
+- b5_app_mnemonic: ```MYPRJ```
+- b6_persistent_unit: ```tedros_core_pu``` **(Apenas tecle Enter)**
+- b7_datasource_name: ```tedrosDataSource``` **(Apenas tecle Enter)**
+- c1_app_name: ```My First Project```
+- c2_module_name: ```Projects```
+- c3_module_package_alias: ```prjcts```
+- c4_view_name: ```Edit Project```
+- c5_resource_key_alias: ```MyPrj```
+- packageName: ``` ``` **(Apenas tecle Enter)**
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project_4.png)
+
+5. Confirme digitando```y```  e tecle ```Enter```
+6. Uma mensagem de **BUILD SUCCESS** deverá aparecer.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_build_project6.png)
+
+7. Abra o Eclipse e importe os projetos criados:
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project0.png)
+
+8. Todos os projetos, pacotes e o minimo de classes para iniciar  o desenvolvimento de uma aplicação estão prontos.
+
+![enter image description here](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project1.png)
+
+# Criar projeto para startup 
+
+Um projeto de startup contem todos os projetos necessários para criar e inicializar o banco de dados, o servidor de aplicações e o sistema Tedros.
+
+## Executando archetype
+
+Abra um command shell e dentro da pasta do seu workspace faça:
+
+1. Execute: `mvn archetype:generate -DarchetypeCatalog=local`
+
+![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc.png)
+
+2. Digite o numero cuja a opção seja `org.tedros.archetype:tedros-startup-template-archetype`, neste caso o numero **2**.
 
 ![cmd](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/cmd_arc2.png)
 
-- Informe o groupId, artifactId, version e package para o seu projeto.
+3. Informe o **groupId**, **artifactId**, **version** e **package** para o seu projeto.
 
-O projeto de startup deverá ser criado na pasta do seu workspace em caso de Build Success. 
-
-
-
-
+O projeto de startup deverá ser criado na pasta do seu workspace em caso de **BUILD SUCCESS**. 
