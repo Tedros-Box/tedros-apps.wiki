@@ -1,11 +1,11 @@
 
 # Sobre
+A internacionalização ou i18n é um processo de preparação de um aplicativo para suportar vários dados linguísticos. O Tedros foi preparado para o Inglês e o Português.
 
-O sistema Tedros foi desenhado para dar suporte a internacionalização da linguá portuguesa e inglesa. Todos os tipos de textos, mensagens e labels podem ser internacionalizados.
-Aconselho como uma boa pratica criar os arquivos de properties com os textos, mensagens e labels antes de começar a construir os módulos e views da aplicação. 
 
-# Arquitetura
-Os dois arquivos de properties, um em português e outro em inglês devem ter um nome único em todo o sistema, ao criarmos um projeto através do archetype estes dois arquivos serão nomeados com o alias da aplicação, em nosso [exemplo](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configura%C3%A7%C3%A3o#criar-projeto-de-aplica%C3%A7%C3%A3o) definimos a propriedade  **b5_app_mnemonic** com  ```MYPRJ``` gerando assim os seguintes arquivos em ```src\main\resources```: 
+# Linguística
+O suporte a i18n linguístico no sistema Tedros é realizado por arquivos de resources (.properties) devidamente identificados ```baseName_language```, exemplo: ```appName_en.properties``` e ```appName_pt.properties```
+Estes arquivos, um em português e outro em inglês devem ter um nome único em todo o sistema, ao criarmos um projeto através do archetype estes dois arquivos serão nomeados com o alias da aplicação, em nosso [exemplo](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configura%C3%A7%C3%A3o#criar-projeto-de-aplica%C3%A7%C3%A3o) definimos a propriedade  **b5_app_mnemonic** com  ```MYPRJ``` gerando assim os seguintes arquivos em ```src\main\resources```: 
 - **MYPRJ_en.properties** 
 ```
 app.MyPrj=My First Project
@@ -22,6 +22,7 @@ module.MyPrj=Projects
 module.desc.MyPrj=Altere com a descricão do modulo.
 MyPrj.my.view=Edit Project
 ```
+
 E no pacote ```com.myproject``` encontra-se a interface ```MYPRJKey.java``` com as constantes  dessas chaves para serem usadas na aplicação:
 ```java
 public interface MYPRJKey {
@@ -47,9 +48,18 @@ public class ProjectModule extends TModule {
 
 }
 ```
+### Registrar resource 
+Para que os resources criados sejam identifidados e usados pelo sistema temos que registrar seu baseName.
+
+```java
+...
+@TResourceBundle(resourceName={"MYPRJ"})
+public class AppStart implements ITApplication
+...
+```
 ## Uso da Tag #{...}
 
-A Tag ```#{ }``` informa ao sistema que aquela String possui uma referencia internacionalizada e que deve ser recuperado de acordo com o idioma escolhido pelo usuário.
+A Tag ```#{ }``` informa ao sistema que aquela String possui uma referencia i18n e que deve ser recuperado de acordo com o ```Locale ``` setado na sessão do usuário. 
 
 Exemplos de uso:
 - **Simples**
@@ -95,4 +105,37 @@ new Text(TLanguage.getInstance().getFormatedString(TFxKey.MESSAGE_FILE_MAX_SIZE,
 | ```org.tedros.stock.STCKKey```  | ```STCK_en``` ```STCK_pt```  | Contem descrição dos módulos e Views do ```app-stock-fx``` |
 | ```org.tedros.services.ServKey```  | ```TServ_en``` ```TServ_pt```  | Contem descrição dos módulos e Views do ```app-services-fx``` |
 
+## Key builder
 
+Para ajudar no processo de criação da interface com as constantes:
+
+1. Crie os dois arquivos de resource em ```src\main\resources``` conforme especificado acima com todas as chaves e valores, uma boa pratica é identificar todos os textos, Labels e mensagens necessários para a aplicação antes de começar a desenvolver os módulos e as Views.
+2. Execute a classe ```main.LanguageKeysBuilder```
+3. Digite somente o baseName do resource desejado, por exemplo para gerar as constantes do resource```MYPRJ_en.properties```, digite somente ```MYPRJ```.
+```cmd
+Enter the resource name without locale:
+MYPRJ
+```
+Observação: Adicione o projeto no Classpath antes de executar a classe senão o seguinte erro será gerado ```Can't find bundle for base name MYPRJ, locale en```
+
+4. Copie as constantes criadas:
+```cmd
+Enter the resource name without locale: 
+MYPRJ
+static final String APP_MYPRJ = "#{app.MyPrj}";
+static final String MENU_MYPRJ = "#{menu.MyPrj}";
+static final String MODULE_DESC_MYPRJ = "#{module.desc.MyPrj}";
+static final String MODULE_MYPRJ = "#{module.MyPrj}";
+static final String MYPRJ_MY_VIEW = "#{MyPrj.my.view}";
+```
+5. Cole as constantes na interface:
+```java
+public interface MYPRJKey {
+
+	static final String APP_MY_APP = "#{app.MyPrj}";
+	static final String MENU_MY_APP = "#{menu.MyPrj}";
+	static final String MODULE_DESC_MY_APP = "#{module.desc.MyPrj}";
+	static final String MODULE_MY_APP = "#{module.MyPrj}";
+	static final String MY_APP_MY_VIEW = "#{MyPrj.my.view}";
+}
+```
