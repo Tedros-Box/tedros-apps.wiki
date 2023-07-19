@@ -52,16 +52,17 @@ public class ProjectModule extends TModule {
 A Tag ```#{ }``` informa ao sistema que aquela String possui uma referencia internacionalizada e que deve ser recuperado de acordo com o idioma escolhido pelo usuário.
 
 Exemplos de uso:
-- Uso Simples
+- **Simples**
 ```java
 @TLabel(text="#{label.name}")
 @TTextField(maxLength=25)
 private SimpleStringProperty name;
 ```
 Este exemplo mostra uma forma simples de uso que é digitando a chave do Label desejado a ser exibido, porem não recomendo esta abordagem por ser muito trabalhoso durante o desenvolvimento e posteriormente na manutenção do mesmo, procure usar sempre as constantes definidas na interface criada para este proposito, em nosso projeto de exemplo é a classe ```MYPRJKey.java``` . Mas temos um outro porem, não existe nenhuma constante para a chave ```label.name ``` nesta classe, podemos ate criar mas não será preciso pois como o Label "Nome" em português ou "Name" em inglês é muito usual podemos encontra-lo na classe ```org.tedros.fx.TUsualKey.java``` , sendo assim ```@TLabel(text=TUsualKey.NAME)``` seria o mais indicado. 
-Observação: Antes de criar um Label ou uma mensagem verifique se esta já não existe, consulte a tabela Chaves do sistema
 
-- Uso misto
+**Observação**: *Antes de criar um Label ou uma mensagem verifique se esta já não existe, consulte a tabela* [Chaves do sistema](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-6-%E2%80%90-Internacionaliza%C3%A7%C3%A3o#chaves-do-sistema)
+
+- **Misto**
 ```java
 @TLabel(text="#{label.date.time} / 24hrs")
 @TDatePickerField(dateFormat=DateTimeFormatBuilder.class)
