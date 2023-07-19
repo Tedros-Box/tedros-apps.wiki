@@ -48,8 +48,8 @@ public class ProjectModule extends TModule {
 
 }
 ```
-### Registrar resource 
-Para que os resources criados sejam identifidados e usados pelo sistema temos que registrar seu baseName.
+## Registrar resource 
+Para que os resources criados sejam identificados e usados pelo sistema temos que registrar seu baseName.
 
 ```java
 ...
