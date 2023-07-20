@@ -4,7 +4,7 @@ Internationalization or i18n is a process of preparing an application to support
 
 # Linguistics
 Linguistic i18n support in the Tedros system is performed by resource files (.properties) duly identified ```baseName_language```, example: ```appName_en.properties``` and ```appName_pt.properties```
-These files, one in Portuguese and one in English, must have a unique name throughout the system, when we create a project through archetype these two files will be named with the application alias, in our [example](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configure%C3%A7%C3%A3o#create-application-project%C3%A7%C3%A3o) we define the **b5_app_mnemonic** property with ```MYPRJ``` thus generating the following files in ```src\main\resources```:
+These files, one in Portuguese and one in English, must have a unique name throughout the system, when we create a project through archetype these two files will be named with the application alias, in our [example](https://github.com/Tedros-Box/tedros-apps/wiki/%5BEn%5D-1-%E2%80%90-Settings#create-application-project) we define the **b5_app_mnemonic** property with ```MYPRJ``` thus generating the following files in ```src\main\resources```:
 - **MYPRJ_en.properties**
 ```
 app.MyPrj=My First Project
