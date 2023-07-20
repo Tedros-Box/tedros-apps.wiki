@@ -69,7 +69,7 @@ private SimpleStringProperty name;
 ```
 This example shows a simple way of using it, which is typing the key of the desired Label to be displayed, however I do not recommend this approach as it is very laborious during development and later in maintaining it, always try to use the constants defined in the interface created for this By the way, in our example project it is the ```MYPRJKey.java``` class. But we have another one, however, there is no constant for the key ```label.name ``` in this class, we can even create it but it won't be necessary because as the Label "Nome" in Portuguese or "Name" in English is very usual we can find it in the class ```org.tedros.fx.TUsualKey.java``` , so ```@TLabel(text=TUsualKey.NAME)``` would be the most suitable.
 
-**Note**: *Before creating a Label or a message make sure it doesn't already exist, check the table* [System Keys](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-6-%E2%80%90-Internationalizes%C3%A7%C3%A3o#system-keys)
+**Note**: *Before creating a Label or a message make sure it doesn't already exist, check the table* [System Keys](https://github.com/Tedros-Box/tedros-apps/wiki/%5BEn%5D-6-%E2%80%90-Internationalization#system-keys)
 
 - **Mixed**
 ```java
