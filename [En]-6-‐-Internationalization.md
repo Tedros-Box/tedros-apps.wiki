@@ -4,7 +4,7 @@ Internationalization or i18n is a process of preparing an application to support
 
 # Linguistics
 Linguistic i18n support in the Tedros system is performed by resource files (.properties) duly identified ```baseName_language```, example: ```appName_en.properties``` and ```appName_pt.properties```
-These files, one in Portuguese and one in English, must have a unique name throughout the system, when we create a project through archetype these two files will be named with the application alias, in our [example](https://github. com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configure%C3%A7%C3%A3o#create-application-project%C3%A7%C3% A3o) we define the **b5_app_mnemonic** property with ```MYPRJ``` thus generating the following files in ```src\main\resources```:
+These files, one in Portuguese and one in English, must have a unique name throughout the system, when we create a project through archetype these two files will be named with the application alias, in our [example](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-1-%E2%80%90-Configure%C3%A7%C3%A3o#create-application-project%C3%A7%C3%A3o) we define the **b5_app_mnemonic** property with ```MYPRJ``` thus generating the following files in ```src\main\resources```:
 - **MYPRJ_en.properties**
 ```
 app.MyPrj=My First Project
@@ -25,11 +25,11 @@ MyPrj.my.view=Edit Project
 And the ```com.myproject``` package contains the ```MYPRJKey.java``` interface with the constants of these keys to be used in the application:
 ```java
 public interface MYPRJKey {
-static final String APP_MY_APP = "#{app.MyPrj}";
-static final String MENU_MY_APP = "#{menu.MyPrj}";
-static final String MODULE_DESC_MY_APP = "#{module.desc.MyPrj}";
-static final String MODULE_MY_APP = "#{module.MyPrj}";
-static final String MY_APP_MY_VIEW = "#{MyPrj.my.view}";
+	static final String APP_MY_APP = "#{app.MyPrj}";
+	static final String MENU_MY_APP = "#{menu.MyPrj}";
+	static final String MODULE_DESC_MY_APP = "#{module.desc.MyPrj}";
+	static final String MODULE_MY_APP = "#{module.MyPrj}";
+	static final String MY_APP_MY_VIEW = "#{MyPrj.my.view}";
 }
 ```
 
@@ -37,8 +37,8 @@ As an example we can see the use of these constants in ```ProjectModule.java```:
 
 ```java
 @TView(items = {
-@TItem(title = MYPRJKey.MY_APP_MY_VIEW,
-modelView=ProjectMV.class, model=Project.class)})
+	@TItem(title = MYPRJKey.MY_APP_MY_VIEW,
+	modelView=ProjectMV.class, model=Project.class)})
 @TSecurity(id=DomainApp.PROJECT_MODULE_ID,
 appName = MYPRJKey.APP_MY_APP,
 moduleName = MYPRJKey.MODULE_MY_APP,
@@ -69,7 +69,7 @@ private SimpleStringProperty name;
 ```
 This example shows a simple way of using it, which is typing the key of the desired Label to be displayed, however I do not recommend this approach as it is very laborious during development and later in maintaining it, always try to use the constants defined in the interface created for this By the way, in our example project it is the ```MYPRJKey.java``` class. But we have another one, however, there is no constant for the key ```label.name ``` in this class, we can even create it but it won't be necessary because as the Label "Nome" in Portuguese or "Name" in English is very usual we can find it in the class ```org.tedros.fx.TUsualKey.java``` , so ```@TLabel(text=TUsualKey.NAME)``` would be the most suitable.
 
-**Note**: *Before creating a Label or a message make sure it doesn't already exist, check the table* [System Keys](https://github.com/Tedros-Box/tedros-apps/wiki/ %5BPT%5D-6-%E2%80%90-Internationalizes%C3%A7%C3%A3o#system-keys)
+**Note**: *Before creating a Label or a message make sure it doesn't already exist, check the table* [System Keys](https://github.com/Tedros-Box/tedros-apps/wiki/%5BPT%5D-6-%E2%80%90-Internationalizes%C3%A7%C3%A3o#system-keys)
 
 - **Mixed**
 ```java
@@ -130,11 +130,10 @@ static final String MYPRJ_MY_VIEW = "#{MyPrj.my.view}";
 5. Paste the constants into the interface:
 ```java
 public interface MYPRJKey {
-
-static final String APP_MY_APP = "#{app.MyPrj}";
-static final String MENU_MY_APP = "#{menu.MyPrj}";
-static final String MODULE_DESC_MY_APP = "#{module.desc.MyPrj}";
-static final String MODULE_MY_APP = "#{module.MyPrj}";
-static final String MY_APP_MY_VIEW = "#{MyPrj.my.view}";
+	static final String APP_MY_APP = "#{app.MyPrj}";
+	static final String MENU_MY_APP = "#{menu.MyPrj}";
+	static final String MODULE_DESC_MY_APP = "#{module.desc.MyPrj}";
+	static final String MODULE_MY_APP = "#{module.MyPrj}";
+	static final String MY_APP_MY_VIEW = "#{MyPrj.my.view}";
 }
 ```
