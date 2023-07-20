@@ -13,13 +13,13 @@ module.MyPrj=Projects
 module.desc.MyPrj=Change this for your module description.
 MyPrj.my.view=Edit Project
 ```
-- **MYPRJ_en.properties**
+- **MYPRJ_pt.properties**
 ```
-app.MyPrj=My First Project
-menu.MyPrj=Management
-module.MyPrj=Projects
-module.desc.MyPrj=Change with module description.
-MyPrj.my.view=Edit Project
+app.MyPrj=Meu primeiro projeto
+menu.MyPrj=Gerenciamento
+module.MyPrj=Projetos
+module.desc.MyPrj=Altere com a descrição do modulo.
+MyPrj.my.view=Editar Projeto
 ```
 
 And the ```com.myproject``` package contains the ```MYPRJKey.java``` interface with the constants of these keys to be used in the application:
