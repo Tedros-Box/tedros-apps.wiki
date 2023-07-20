@@ -16,11 +16,11 @@ MyPrj.my.view=Edit Project
 ```
 - **MYPRJ_pt.properties**
 ```
-app.MyPrj=My First Project
+app.MyPrj=Meu primeiro projeto
 menu.MyPrj=Gerenciamento
-module.MyPrj=Projects
-module.desc.MyPrj=Altere com a descricão do modulo.
-MyPrj.my.view=Edit Project
+module.MyPrj=Projetos
+module.desc.MyPrj=Altere com a descrição do modulo.
+MyPrj.my.view=Editar Projeto
 ```
 
 E no pacote ```com.myproject``` encontra-se a interface ```MYPRJKey.java``` com as constantes  dessas chaves para serem usadas na aplicação:
