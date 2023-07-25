@@ -8,7 +8,7 @@ Development in both follows a logical and well-defined structure of projects, pa
 
 * Example of project structure generated through archetype:
 
-![Project Structure](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project2.png)
+![Project Structure](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project1.png)
 
 * Server layer projects (Back-end):
 
