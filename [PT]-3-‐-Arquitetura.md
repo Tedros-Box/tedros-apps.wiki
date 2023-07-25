@@ -71,3 +71,71 @@ class ServiceLocator {
 +close()
 }
 ```
+
+
+```mermaid
+ C4Context
+      title System Context diagram for Tedros System
+      Enterprise_Boundary(b0, "Company Boundary") {
+       
+        System_Boundary(b1, "Tedros") {
+			System(core, "Core","Users, Preferences, Themes, Notify, Teros")
+            System(ext, "Extensions", "Location, Documents ")
+          	System(per,"Person","Customers, Individual, Legal Person, Ekployee")
+        	System(stck,"Stock","Products, Inventory")
+        	System(serv,"Services","Payment Plans, Services, Contracts")
+        }
+        System_Boundary(srv,"Server Application"){
+			System(coreEjb, "core-ejb-ear")
+			System(extEjb, "extension-ejb-ear")
+			System(perEjb, "person-ejb-ear")
+			System(stckEjb, "stock-ejb-ear")
+			System(servEjb, "services-ejb-ear")
+        }
+
+		System_Boundary(toolsSrv,"Tools Server"){
+			System(smtp, "Microsoft Exchange")
+			System(chat, "Chat Server")
+			SystemDb(db, "Relational database")
+        }
+
+      }
+
+BiRel(core,chat,"socket")
+Rel(chat,coreEjb,"lookup")
+Rel(coreEjb, smtp, "uses")
+Rel(core, coreEjb, "lookup")
+Rel(ext, extEjb, "lookup")
+Rel(ext, coreEjb, "lookup")
+Rel(extEjb, coreEjb, "uses")
+Rel(ext, core, "uses")
+Rel(per, perEjb, "lookup")
+Rel(per, extEjb, "lookup")
+Rel(per, ext, "uses")
+Rel_L(per, core, "uses")
+Rel(perEjb, coreEjb, "uses")
+Rel(stck, coreEjb, "lookup")
+Rel(stck, stckEjb, "lookup")
+Rel(stck, perEjb, "lookup")
+Rel(stck, extEjb, "lookup")
+Rel(stckEjb, coreEjb, "uses")
+Rel(stck, per, "uses")
+Rel(stck, ext, "uses")
+Rel(stck, core, "uses")
+Rel(serv, coreEjb, "lookup")
+Rel(serv, servEjb, "lookup")
+Rel(serv, perEjb, "lookup")
+Rel(serv, extEjb, "lookup")
+Rel(servEjb, coreEjb, "uses")
+Rel(serv, per, "uses")
+Rel(serv, ext, "uses")
+Rel(serv, core, "uses")
+
+Rel(coreEjb,db, "connect")
+Rel(servEjb,db, "connect")
+Rel(perEjb,db, "connect")
+Rel(extEjb,db, "connect")
+Rel(stckEjb,db, "connect")
+
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="4")
+```
