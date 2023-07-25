@@ -9,7 +9,7 @@ O desenvolvimento em ambos segue uma estrutura logica e bem definida de projetos
 
 * Exemplo de estrutura de projeto gerado através do archetype:
 
-![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project2.png)
+![Estrutura de projetos](https://github.com/Tedros-Box/tedros-apps/blob/master/printscreen/app_imp_project1.png)
 
 * Projetos da camada servidor (Back-end):
 
