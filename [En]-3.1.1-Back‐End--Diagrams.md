@@ -31,7 +31,7 @@ sequenceDiagram
     participant ProductService
     participant ProductBO
     participant ProductEAO
-    ProductController->>ProductService: save(product)
+    ProductController->>ProductService: save(token, product)
     Note over ProductController,ProductService: Opens a Transaction
     activate ProductService
     ProductService->>ProductBO: save(product)
